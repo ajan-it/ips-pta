@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_blank">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPS PTA: events, news and ways to help</title>
+<meta name="description" content="Events, news and ways to help from the Parent Teacher Association of IPS Hilversum.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='3' y='3' width='15' height='15' fill='%23f5c518'/%3E%3Crect x='21' y='3' width='8' height='15' fill='%23d52b1e'/%3E%3Crect x='3' y='21' width='26' height='8' fill='%231d4fa0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--text:#262626;--muted:#575757;--paper:#fff;--stone:#efefec;--blue:#1d4fa0;--blue-dark:#163c7a;--red:#d52b1e;--yellow:#f5c518;--display:'Archivo','Arial Black',Arial,sans-serif;--body:'Lexend',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+b,strong{font-weight:600}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.55;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:10px 14px;z-index:20}
+.skip:focus{left:8px;top:8px}
+.display{font-family:var(--display);font-stretch:125%;font-weight:800;letter-spacing:-.01em}
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid #000}
+.top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;cursor:pointer}
+.brand .word{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:21px;color:#000}
+.topnav{display:none}
+.right{display:flex;align-items:center;gap:14px}
+.lang{min-width:52px;min-height:44px;padding:6px 10px;border:3px solid #000;background:#fff;color:#000;font-family:var(--body);font-weight:600;font-size:15px;cursor:pointer}
+.lang:hover{background:#000;color:#fff}
+.testbar{background:var(--yellow);color:#000;font-size:14px;font-weight:600;padding:8px 18px;border-bottom:3px solid #000}
+.testbar p{max-width:1080px;margin:0 auto}
+main:focus{outline:none}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 44px}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:31px;line-height:1.08;color:#000;margin:4px 0 10px;letter-spacing:-.01em}
+h1:focus{outline:none}
+h2{font-family:var(--display);font-stretch:125%;font-weight:700;font-size:21px;line-height:1.2;color:#000;margin:38px 0 12px}
+h3{font-size:18px;color:#000;margin:0 0 4px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--text);max-width:36em;margin-bottom:6px}
+.muted{color:var(--muted);font-size:15px}
+.link{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.poster{display:grid;grid-template-columns:92px 1fr 22px;gap:4px;background:#000;border:4px solid #000;margin:14px 0 14px}
+.poster>*{min-width:0}
+.pd{background:var(--yellow);color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px;text-align:center;line-height:1.05}
+.pd .wd,.pd .mon{font-size:15px;font-weight:600}
+.pd .day{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:46px;line-height:1;margin:4px 0}
+.pm{background:#fff;padding:14px 16px 16px}
+.pm .name{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:26px;line-height:1.08;color:#000;margin:0 0 8px}
+.pm p{margin:0;font-size:16px}
+.pr{background:var(--red)}
+.ps{grid-column:1/-1;background:var(--blue);color:#fff;padding:12px 16px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px}
+.ps.past{background:var(--stone);color:#000}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 20px;font-family:var(--body);font-weight:600;font-size:17px;line-height:1.2;border:3px solid #000;background:#fff;color:#000;cursor:pointer;text-decoration:none;text-align:center;flex:1 1 220px}
+.btn:hover{background:#000;color:#fff}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.inline{flex:0 0 auto}
+.back{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:8px 0;margin:0 0 6px;font-weight:600;color:var(--blue);cursor:pointer;font-size:16px}
+.back svg{transform:rotate(180deg)}
+.back svg path,.chev path{stroke:currentColor}
+.rows{list-style:none;margin:0;padding:0;border-top:3px solid #000}
+.rows>li{border-bottom:3px solid #000}
+.row{display:grid;grid-template-columns:64px 1fr 16px;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:0;padding:14px 0;cursor:pointer;color:inherit;text-decoration:none}
+.row:hover .rt{text-decoration:underline;text-underline-offset:3px}
+.row.plain{grid-template-columns:1fr 16px}
+.tile{width:64px;height:64px;background:var(--yellow);border:3px solid #000;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.tile .day{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:25px}
+.tile .mon{font-size:13px;font-weight:600}
+.tile.past{background:var(--stone)}
+.rt{display:block;font-weight:600;font-size:18px;color:#000;line-height:1.3}
+.rm{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.chev{color:#000}
+.tag{display:inline-block;font-size:14px;font-weight:600;line-height:1.35;padding:3px 9px;background:var(--stone);color:#000;margin:8px 6px 0 0}
+.tag.need{background:var(--red);color:#fff}
+.tag.full{background:#fff;box-shadow:inset 0 0 0 2px #000}
+.steps{list-style:none;margin:0;padding:0;border-top:3px solid #000;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 0;border-bottom:3px solid #000}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:21px}
+.steps p{margin:0}
+.thanks{background:var(--blue);color:#fff;padding:20px 20px 20px 18px;margin:38px 0 0;font-size:19px;line-height:1.45;border-left:18px solid var(--yellow)}
+.thanks p{margin:0;max-width:34em}
+.news-item{padding:14px 0}
+.news-item .date{display:block;color:var(--muted);font-size:14px}
+.news-item h3{margin:2px 0 4px}
+.news-item p{margin:0 0 4px;max-width:40em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{min-height:46px;padding:8px 14px;border:3px solid #000;background:#fff;font-weight:600;font-size:15px;cursor:pointer;text-align:left}
+.chip[aria-pressed="true"]{background:#000;color:#fff}
+.month{font-size:19px;margin:30px 0 8px}
+.evhead{display:grid;grid-template-columns:92px 1fr;gap:4px;background:#000;border:4px solid #000;margin:6px 0 18px}
+.evhead .pm .name{font-size:28px}
+.evhead .pm .sub{color:var(--muted);font-size:15px;margin-top:6px}
+.facts{margin:0;border-top:3px solid #000}
+.facts>div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:12px 0;border-bottom:3px solid #000}
+.facts dt{font-weight:600;color:#000}
+.facts dd{margin:0}
+.tasks{list-style:none;margin:0;padding:0;border-top:3px solid #000}
+.tasks li{padding:12px 0;border-bottom:3px solid #000}
+.tasks .tn{font-weight:600;color:#000}
+.stepbar{display:flex;gap:6px;margin:16px 0 6px}
+.stepbar span{flex:1;height:8px;background:var(--stone)}
+.stepbar span.on{background:#000}
+.steplabel{font-size:15px;color:var(--muted);margin:0 0 10px}
+.group{font-size:16px;font-weight:600;color:#000;margin:24px 0 8px}
+.opt{display:grid;grid-template-columns:1fr 32px;gap:12px;width:100%;text-align:left;background:#fff;border:3px solid #000;padding:14px 16px;margin:0 0 10px;cursor:pointer}
+.opt.sel{background:#eef3fb;border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.opt .what{margin:6px 0 0;font-size:16px}
+.opt.flex{border-style:dashed}
+.box{width:32px;height:32px;border:3px solid #000;background:#fff;display:flex;align-items:center;justify-content:center}
+.sel .box{background:var(--blue);border-color:var(--blue)}
+.bar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));background:#fff;padding:10px 0 6px;border-top:3px solid #000;margin-top:12px}
+.err{color:#b3261e;font-weight:600;font-size:15px;margin:6px 0 0}
+.err:empty{display:none}
+.field label{display:block;font-weight:600;color:#000;margin:18px 0 6px}
+.field .hint{font-weight:400;color:var(--muted)}
+input,textarea{width:100%;min-height:54px;font-family:var(--body);font-size:17px;padding:12px 14px;border:3px solid #000;border-radius:0;background:#fff;color:#000;-webkit-appearance:none}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--blue);outline-offset:2px}
+.chosen{border:3px solid #000;padding:6px 16px;margin:10px 0 4px}
+.chosen p{margin:8px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{background:var(--blue);color:#fff;padding:22px 20px;margin:16px 0 18px;border-left:18px solid var(--yellow)}
+.done h2{color:#fff;margin:0 0 6px;font-size:26px}
+.done p{margin:0}
+.card{border:3px solid #000;padding:14px 16px;margin:0 0 10px}
+.card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.card .links a{font-size:15px;font-weight:600;color:var(--blue);border:2px solid var(--blue);padding:6px 12px;text-decoration:none}
+details{border-bottom:3px solid #000}
+.faq{border-top:3px solid #000}
+summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:600;color:#000;display:grid;grid-template-columns:1fr 24px;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:var(--display);font-weight:800;font-size:26px;line-height:1;text-align:center}
+details[open] summary::after{content:'\2212'}
+details p{margin:0 0 16px;max-width:38em}
+.empty{border:3px solid #000;padding:18px;margin:10px 0}
+.empty p:last-child{margin-bottom:0}
+.paras p{max-width:38em}
+.roles{list-style:none;margin:0;padding:0;border-top:3px solid #000}
+.roles li{padding:10px 0;border-bottom:3px solid #000;font-weight:600;color:#000}
+.foot{border-top:3px solid #000;background:#fff}
+.foot-in{max-width:1080px;margin:0 auto;padding:22px 18px 28px;display:grid;gap:8px}
+.foot p{margin:0;font-size:15px}
+.foot .word{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:18px;color:#000}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+.foot-links button{background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:3px solid #000;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:62px;background:none;border:0;cursor:pointer;font-size:13px;font-weight:600;color:#000;padding:6px 2px}
+.tab .sq{width:14px;height:14px;border:2px solid #000;background:#fff}
+.tab[aria-current="page"] .sq{background:var(--blue);border-color:var(--blue)}
+.tab[aria-current="page"]{color:var(--blue)}
+.loading{padding:40px 0;color:var(--muted)}
+.wa{background:#fff;border:3px solid #000;border-left:18px solid #25d366;padding:16px 18px;margin:14px 0}
+.wa p{margin:0 0 10px}
+.wa .btns{margin:0}
+@media (min-width:860px){.wa .btn{flex:0 0 auto}}
+.copyrow{display:flex;gap:8px;margin:8px 0 4px}
+.copyrow input{min-height:52px;font-size:15px;flex:1;min-width:0}
+.copyrow .btn{flex:0 0 auto;min-height:52px}
+.points{list-style:none;margin:0;padding:0;border-top:3px solid #000}
+.points li{display:grid;grid-template-columns:14px 1fr;gap:14px;align-items:start;padding:12px 0;border-bottom:3px solid #000}
+.points li::before{content:'';width:14px;height:14px;background:var(--blue);margin-top:6px}
+.trads{list-style:none;margin:0;padding:0;border-top:3px solid #000}
+.trads li{padding:14px 0;border-bottom:3px solid #000}
+.trads h3{font-size:18px;margin:0 0 4px}
+.trads .when{display:inline-block;background:var(--yellow);color:#000;font-size:14px;font-weight:600;padding:2px 8px;margin:0 0 6px}
+.trads p{margin:0;max-width:38em}
+.tickets{border:3px solid #000;border-left:18px solid var(--red);padding:16px 18px;margin:14px 0}
+.tickets p{margin:0 0 10px}
+.money{width:100%;border-collapse:collapse;border-top:3px solid #000;font-variant-numeric:tabular-nums}
+.money th,.money td{padding:10px 0 10px 14px;border-bottom:3px solid #000;text-align:right;vertical-align:top;white-space:nowrap}
+.money th:first-child,.money td:first-child{text-align:left;padding-left:0;white-space:normal}
+.money th{font-weight:600;color:#000;font-size:15px}
+.money tfoot td{font-weight:600;color:#000}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#000;border:4px solid #000;margin:14px 0}
+.totals div{background:#fff;padding:14px 16px;min-width:0}
+.totals div:first-child{background:var(--yellow)}
+.totals b{display:block;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:24px;color:#000;line-height:1.1;overflow-wrap:anywhere}
+@media (min-width:860px){.totals b{font-size:34px}}
+.sponsors{list-style:none;margin:0;padding:0;border-top:3px solid #000}
+.sponsors li{padding:14px 0;border-bottom:3px solid #000}
+.sponsors .rt a{color:#000}
+select{width:100%;min-height:54px;font-family:var(--body);font-size:17px;padding:12px 14px;border:3px solid #000;border-radius:0;background:#fff;color:#000}
+input[type=file]{min-height:0;padding:14px;border-style:dashed;font-size:16px}
+.check{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;margin:18px 0 0;font-size:16px;cursor:pointer}
+.check input{width:30px;height:30px;min-height:0;margin:0;padding:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--blue)}
+.code{font-family:var(--display);font-stretch:125%;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:22px;max-width:16em}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:12px 0 8px}
+.pcell{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ph{display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:var(--stone);cursor:zoom-in;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pcell.new .ph{box-shadow:inset 0 0 0 5px var(--yellow)}
+.rv{display:flex;gap:4px}
+.rv button{flex:1;min-height:44px;padding:4px;border:3px solid #000;background:#fff;color:#000;font-weight:600;font-size:14px;cursor:pointer}
+.rv button.ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.lb{position:fixed;inset:0;z-index:40;background:#000;display:flex;align-items:center;justify-content:center}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb p{color:#fff}
+.lb button{position:absolute;min-width:56px;min-height:56px;padding:8px 14px;border:3px solid #fff;background:#000;color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;bottom:14px}.lb .nx{right:14px;bottom:14px}
+.lb .cnt{position:absolute;left:0;right:0;bottom:28px;text-align:center;color:#fff;font-size:15px;margin:0;pointer-events:none}
+.note{border:3px solid #000;border-left:18px solid var(--yellow);padding:14px 16px;margin:14px 0}
+.note p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  .poster.intro>*{animation:block .5s cubic-bezier(.2,.7,.2,1) both}
+  .poster.intro>.pd{animation-delay:.05s}.poster.intro>.pm{animation-delay:.12s}.poster.intro>.pr{animation-delay:.2s}.poster.intro>.ps{animation-delay:.28s}
+  @keyframes block{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+}
+@media (min-width:860px){
+  body{padding-bottom:0;font-size:18px}
+  .tabs{display:none}
+  .bar{bottom:0}
+  .topnav{display:flex;gap:4px}
+  .topnav button{background:none;border:0;padding:10px 12px;font-weight:600;font-size:16px;cursor:pointer;color:#000;box-shadow:inset 0 -6px 0 transparent}
+  .topnav button[aria-current="page"]{box-shadow:inset 0 -6px 0 var(--blue);color:var(--blue)}
+  .topnav button:hover{box-shadow:inset 0 -6px 0 #000}
+  .wrap{padding:34px 24px 60px}
+  h1{font-size:46px}
+  h2{font-size:24px}
+  .home-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+  .home-grid h2:first-child{margin-top:14px}
+  .poster{grid-template-columns:150px 1fr 56px}
+  .pd .day{font-size:76px}
+  .pd .wd,.pd .mon{font-size:18px}
+  .pm{padding:22px 24px 24px}
+  .pm .name{font-size:40px}
+  .ps{padding:16px 24px;font-size:19px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;border-top:0}
+  .steps li{border-top:3px solid #000}
+  .evhead{grid-template-columns:150px 1fr}
+  .evhead .pm .name{font-size:40px}
+  .narrow{max-width:720px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" target="_self">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="brand" type="button" data-go="home" aria-label="IPS PTA home" data-la="IPS PTA home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#000"/><rect x="2.5" y="2.5" width="15" height="15" fill="#d52b1e"/><rect x="20" y="2.5" width="7.5" height="15" fill="#fff"/><rect x="2.5" y="20" width="15" height="7.5" fill="#1d4fa0"/><rect x="20" y="20" width="7.5" height="7.5" fill="#f5c518"/></svg>
+      <span class="word">IPS PTA</span>
+    </button>
+    <div class="right">
+    <nav class="topnav" aria-label="Main" data-la="Main">
+      <button type="button" data-go="home" data-l="Home">Home</button>
+      <button type="button" data-go="events" data-l="Events">Events</button>
+      <button type="button" data-go="help" data-l="Help out">Help out</button>
+      <button type="button" data-go="news" data-l="News">News</button>
+      <button type="button" data-go="new" data-l="New to IPS">New to IPS</button>
+      <button type="button" data-go="about" data-l="About">About</button>
+    </nav>
+    <button class="lang" id="lang" type="button" data-act="lang" lang="nl" aria-label="Bekijk in het Nederlands">NL</button>
+    </div>
+  </div>
+</header>
+<div id="testbar"></div>
+<main id="main" tabindex="-1"><div class="wrap" id="view"><p class="loading">Loading what's on at IPS...</p></div></main>
+<footer class="foot" id="foot"></footer>
+<nav class="tabs" aria-label="Main" data-la="Main">
+  <button class="tab" type="button" data-go="home"><span class="sq" aria-hidden="true"></span><span data-l="Home">Home</span></button>
+  <button class="tab" type="button" data-go="events"><span class="sq" aria-hidden="true"></span><span data-l="Events">Events</span></button>
+  <button class="tab" type="button" data-go="help"><span class="sq" aria-hidden="true"></span><span data-l="Help out">Help out</span></button>
+  <button class="tab" type="button" data-go="news"><span class="sq" aria-hidden="true"></span><span data-l="News">News</span></button>
+  <button class="tab" type="button" data-go="about"><span class="sq" aria-hidden="true"></span><span data-l="About">About</span></button>
+</nav>
+<script>
+var START = readQuery();
+var API = 'https://script.google.com/macros/s/AKfycbyntcxwQvO05pBO8rvbiHrZCLBtdc-hsQG1dkQsh1OGJRfkiuhPIRtv4_hEiGP0rJKW/exec';
+var D = null;
+var R = { page: 'home', id: '' };
+var S = { step: 1, ev: null, pick: [], name: '', email: '', phone: '', note: '', busy: false, result: null, err: '' };
+var FILTER = 'all';
+var FIRST = true;
+var view = document.getElementById('view');
+var CHEV = '<svg class="chev" width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><path d="M3 3l8 8-8 8" fill="none" stroke="#000" stroke-width="3"/></svg>';
+var LANG = pickLang();
+
+var NL = {
+'Loading...': 'Laden...',
+'The page could not load right now.': 'De pagina kon nu niet laden.',
+'Check your internet connection and try again.': 'Controleer je internetverbinding en probeer het opnieuw.',
+'Try again': 'Opnieuw proberen',
+'Home': 'Home', 'Events': 'Activiteiten', 'Help out': 'Helpen', 'News': 'Nieuws', 'About': 'Over ons',
+'About the PTA': 'Over de PTA', 'New to IPS': 'Nieuw op IPS', 'Thank you': 'Bedankt', 'IPS PTA home': 'IPS PTA home', 'Main': 'Hoofdmenu',
+'News, reminders and last-minute requests for help come through the PTA WhatsApp Community.': 'Nieuws, herinneringen en last-minute hulpvragen delen we in de WhatsApp Community van de PTA.',
+'To keep it safe for our families, the invite link comes by email when you join the volunteer list.': 'Om het veilig te houden voor onze gezinnen, krijg je de uitnodigingslink per e-mail als je je aanmeldt voor de vrijwilligerslijst.',
+'Join the volunteer list to get the link': 'Meld je aan voor de vrijwilligerslijst en krijg de link',
+'Not in the PTA WhatsApp Community yet? That is where we share news and last-minute changes.': 'Zit je nog niet in de WhatsApp Community van de PTA? Daar delen we nieuws en last-minute wijzigingen.',
+'All PTA events in your calendar': 'Alle PTA-activiteiten in je agenda',
+'Add every PTA event to your phone or computer calendar in one go. New events and changes appear by themselves.': 'Zet alle PTA-activiteiten in één keer in de agenda van je telefoon of computer. Nieuwe activiteiten en wijzigingen verschijnen vanzelf.',
+'iPhone, iPad or Mac': 'iPhone, iPad of Mac', 'Google Calendar': 'Google Agenda',
+'Google Calendar can take up to a day to show changes.': 'Google Agenda kan er tot een dag over doen om wijzigingen te tonen.',
+'Outlook or another calendar app': 'Outlook of een andere agenda-app',
+'Copy this link. In your calendar app, choose to add a calendar from the internet (it may say subscribe or from URL) and paste it.': 'Kopieer deze link. Kies in je agenda-app voor een agenda toevoegen via internet (soms heet dat abonneren of via URL) en plak de link.',
+'Calendar link': 'Agendalink', 'Copy': 'Kopiëren',
+'Copied. Now paste it in your calendar app.': 'Gekopieerd. Plak de link nu in je agenda-app.',
+'Select the link and copy it.': 'Selecteer de link en kopieer hem.',
+'Tickets on sale': 'Kaartjes te koop',
+'{n} helper needed': '{n} helper nodig', '{n} helpers needed': '{n} helpers nodig',
+'{n} thing to bring': '{n} ding mee te nemen', '{n} things to bring': '{n} dingen mee te nemen',
+'All helper places taken': 'Alle helpersplekken bezet',
+'Helper sign-ups open soon': 'Aanmelden als helper kan binnenkort',
+'{n} helper place still open': 'Nog {n} helpersplek open', '{n} helper places still open': 'Nog {n} helpersplekken open',
+'Helpers found. {n} thing still to bring': 'Helpers gevonden. Nog {n} ding mee te nemen',
+'Helpers found. {n} things still to bring': 'Helpers gevonden. Nog {n} dingen mee te nemen',
+'All helper places are taken. Thank you!': 'Alle helpersplekken zijn bezet. Bedankt!',
+'Next event: {v}': 'Volgende activiteit: {v}',
+"What's on at IPS": 'Wat er speelt op IPS', 'Coming up next': 'Hierna',
+'Help out at this event': 'Help mee bij deze activiteit', 'Buy tickets': 'Kaartjes kopen', 'See the details': 'Bekijk de details',
+'No events are planned yet. New events appear here first.': 'Er zijn nog geen activiteiten gepland. Nieuwe activiteiten verschijnen hier als eerste.',
+'Helpers needed': 'Helpers gezocht',
+'Tap an event to see the tasks and pick one.': 'Tik op een activiteit om de taken te zien en er een te kiezen.',
+'No helper sign-ups are open right now. Join the volunteer list and we will email you when they open.': 'Je kunt je nu nergens als helper aanmelden. Meld je aan voor de vrijwilligerslijst, dan mailen we je zodra het kan.',
+'Join the volunteer list': 'Aanmelden voor de vrijwilligerslijst',
+'Stay in the loop': 'Blijf op de hoogte', 'New to IPS? Start here': 'Nieuw op IPS? Begin hier',
+'How the PTA works and what the Dutch celebrations are about': 'Hoe de PTA werkt en wat de Nederlandse feesten inhouden',
+'Join the PTA WhatsApp Community': 'Word lid van de WhatsApp Community van de PTA',
+'Join the volunteer list and the invite link comes in your welcome email': 'Meld je aan voor de vrijwilligerslijst, dan krijg je de uitnodigingslink in je welkomstmail',
+'Add all events to your calendar': 'Zet alle activiteiten in je agenda',
+'One tap, and new events appear by themselves': 'Eén tik, en nieuwe activiteiten verschijnen vanzelf',
+'How helping works': 'Zo werkt helpen',
+'Pick an event and a task.': 'Kies een activiteit en een taak.',
+'Every task says what it involves and how long it takes.': 'Bij elke taak staat wat je doet en hoe lang het duurt.',
+'Check your email.': 'Kijk in je e-mail.',
+'You get the details straight away, with a link to cancel if plans change.': 'Je krijgt meteen alle details, met een link om af te zeggen als er iets tussenkomt.',
+'Come along on the day.': 'Kom op de dag zelf.',
+'Someone from the PTA shows you what to do. Not sure what to pick? Choose Help wherever needed.': 'Iemand van de PTA laat zien wat je kunt doen. Weet je niet wat je moet kiezen? Kies Help waar nodig.',
+'Latest news': 'Laatste nieuws', 'All news': 'Al het nieuws', 'Read more': 'Lees meer',
+'Everything the PTA has planned this school year. Tap an event to see the details.': 'Alles wat de PTA dit schooljaar heeft gepland. Tik op een activiteit voor de details.',
+'All events': 'Alle activiteiten', 'Rembrandt campus (EY to Group 4)': 'Rembrandt campus (EY tot groep 4)',
+'Mondrian campus (Group 5 to 8)': 'Mondrian campus (groep 5 tot 8)', 'Show events for': 'Toon activiteiten voor',
+'No coming events for this campus yet.': 'Nog geen komende activiteiten voor deze campus.', 'Earlier this year': 'Eerder dit jaar',
+'at {v}': 'in {v}',
+'Event not found': 'Activiteit niet gevonden',
+'This event may have moved or been cancelled. See all events for what is coming up.': 'Deze activiteit is misschien verplaatst of afgelast. Bekijk alle activiteiten om te zien wat er komt.',
+'See all events': 'Bekijk alle activiteiten', 'When': 'Wanneer', 'Where': 'Waar', 'Who for': 'Voor wie',
+'Get directions': 'Routebeschrijving', 'What to expect': 'Wat je kunt verwachten', 'More details soon.': 'Binnenkort meer details.',
+'Tickets': 'Kaartjes', 'Help at this event': 'Help mee bij deze activiteit',
+'{n} of {t} helper places are still open.': 'Nog {n} van de {t} helpersplekken zijn open.',
+'{n} of {t} helper places is still open.': 'Nog {n} van de {t} helpersplekken is open.',
+'{n} of {t} helper place is still open.': 'De helpersplek is nog open.',
+'All helper places are taken, but you can join a waiting list.': 'Alle helpersplekken zijn bezet, maar je kunt op de wachtlijst.',
+'1 place left': 'Nog 1 plek', '{n} places left': 'Nog {n} plekken',
+'Full, waiting list open': 'Vol, wachtlijst open', 'Choose a task': 'Kies een taak',
+'Sign-ups for helpers open closer to the day. Join the volunteer list and we will email you when they open.': 'Aanmelden als helper kan dichter bij de datum. Meld je aan voor de vrijwilligerslijst, dan mailen we je zodra het kan.',
+'Coming along?': 'Kom je ook?',
+'Tell us how many of you are coming, so we buy the right amount of food.': 'Laat weten met hoeveel jullie komen, zodat we genoeg eten kopen.',
+'Tell us you are coming': 'Laat weten dat je komt', 'Put it in your calendar': 'Zet het in je agenda',
+'Apple or Outlook calendar': 'Apple- of Outlook-agenda', 'With thanks to': 'Met dank aan', 'How was it?': 'Hoe was het?',
+'Thank you to everyone who came and helped.': 'Bedankt aan iedereen die kwam en hielp.',
+'Give feedback, it takes 2 minutes': 'Geef je mening, het duurt 2 minuten',
+'Event photos': 'Foto\'s van activiteiten',
+'Photos': 'Foto\'s',
+'IPS families can see photos from this event and add their own with the family photo code.': 'IPS-gezinnen kunnen met hun gezinscode foto\'s van deze activiteit bekijken en hun eigen foto\'s toevoegen.',
+'See and add photos': 'Foto\'s bekijken en toevoegen',
+'Took photos today? Add them with your family photo code. The committee checks every photo first.': 'Vandaag foto\'s gemaakt? Voeg ze toe met je gezinscode. Het bestuur bekijkt eerst elke foto.',
+'Add photos': 'Foto\'s toevoegen',
+'All photos': 'Alle foto\'s',
+'The photo page is closed right now.': 'De fotopagina is nu gesloten.',
+'Photos from PTA events, only for IPS families. Type your family photo code to see them and to add your own.': 'Foto\'s van PTA-activiteiten, alleen voor IPS-gezinnen. Vul je gezinscode in om ze te bekijken en je eigen foto\'s toe te voegen.',
+'Family photo code': 'Gezinscode voor foto\'s',
+'Show the photos': 'Toon de foto\'s',
+'No code?': 'Geen code?',
+'Every family on the PTA volunteer list has one. Type the email you joined with and we send you the code.': 'Elk gezin op de vrijwilligerslijst van de PTA heeft er een. Vul het e-mailadres in waarmee je je aanmeldde, dan sturen we je de code.',
+'Email me the code': 'Mail mij de code',
+'If this email is on the volunteer list, the code is on its way. Check your inbox in a few minutes.': 'Als dit e-mailadres op de vrijwilligerslijst staat, is de code onderweg. Kijk over een paar minuten in je inbox.',
+'Not on the volunteer list yet?': 'Nog niet op de vrijwilligerslijst?',
+'Loading photos...': 'Foto\'s laden...',
+'Committee view. New photos have a yellow border. Approve the ones that follow the school photo consent list and hide the rest. Families only see approved photos.': 'Bestuursweergave. Nieuwe foto\'s hebben een gele rand. Keur de foto\'s goed die passen bij de toestemmingslijst van school en verberg de rest. Gezinnen zien alleen goedgekeurde foto\'s.',
+'1 photo is waiting.': '1 foto wacht.',
+'{n} photos are waiting.': '{n} foto\'s wachten.',
+'Add your photos': 'Voeg je foto\'s toe',
+'From an event in the last {n} days. The committee checks every photo before other families see it. Photos are made smaller and location details are removed before they are sent.': 'Van een activiteit in de afgelopen {n} dagen. Het bestuur bekijkt elke foto voordat andere gezinnen hem zien. Foto\'s worden kleiner gemaakt en locatiegegevens worden verwijderd voordat ze worden verstuurd.',
+'(up to 30 at a time)': '(tot 30 tegelijk)',
+'No child whose family said no to photos can be recognised in these photos.': 'Op deze foto\'s is geen kind herkenbaar van een gezin dat nee zei tegen foto\'s.',
+'You have 1 photo waiting for a check.': 'Je hebt 1 foto die nog wordt bekeken.',
+'You have {n} photos waiting for a check.': 'Je hebt {n} foto\'s die nog worden bekeken.',
+'No photos from this event yet.': 'Nog geen foto\'s van deze activiteit.',
+'No photos yet. Photos show here once the committee has checked them.': 'Nog geen foto\'s. Foto\'s staan hier zodra het bestuur ze heeft bekeken.',
+'1 photo': '1 foto',
+'{n} photos': '{n} foto\'s',
+'Open photo {i} of {n}': 'Open foto {i} van {n}',
+'Approve': 'Goedkeuren',
+'Hide': 'Verbergen',
+'Forget the code on this device': 'Vergeet de code op dit apparaat',
+'That code does not match. Check it and try again.': 'Deze code klopt niet. Controleer hem en probeer het opnieuw.',
+'Too many wrong codes. Wait 10 minutes and try again.': 'Te veel verkeerde codes. Wacht 10 minuten en probeer het opnieuw.',
+'Please tick the box first.': 'Vink eerst het vakje aan.',
+'Photos can only be added to recent events.': 'Foto\'s kun je alleen toevoegen bij recente activiteiten.',
+'This photo could not be read. Save it as a JPG and try again.': 'Deze foto kon niet worden gelezen. Sla hem op als JPG en probeer het opnieuw.',
+'That is a lot of photos for one day. Thank you! Please add the rest tomorrow.': 'Dat zijn veel foto\'s voor één dag. Bedankt! Voeg de rest morgen toe.',
+'Type the code from your email, for example ABCD-EFGH.': 'Vul de code uit je e-mail in, bijvoorbeeld ABCD-EFGH.',
+'Sending...': 'Versturen...',
+'Choose one or more photos first.': 'Kies eerst een of meer foto\'s.',
+'1 photo added. Thank you! The committee checks it before other families see it.': '1 foto toegevoegd. Bedankt! Het bestuur bekijkt hem voordat andere gezinnen hem zien.',
+'{n} photos added. Thank you! The committee checks them before other families see them.': '{n} foto\'s toegevoegd. Bedankt! Het bestuur bekijkt ze voordat andere gezinnen ze zien.',
+'1 photo could not be added.': '1 foto kon niet worden toegevoegd.',
+'{n} photos could not be added.': '{n} foto\'s konden niet worden toegevoegd.',
+'Adding photo {i} of {n}...': 'Foto {i} van {n} toevoegen...',
+'Photo': 'Foto',
+'Close': 'Sluiten',
+'Previous photo': 'Vorige foto',
+'Next photo': 'Volgende foto',
+'Photo {i} of {n}': 'Foto {i} van {n}',
+'Tell other parents': 'Vertel het andere ouders',
+'Send this event to your class WhatsApp group.': 'Stuur deze activiteit naar de WhatsApp-groep van je klas.',
+'Share on WhatsApp': 'Delen via WhatsApp',
+'Pick an event': 'Kies een activiteit', 'Pick your tasks': 'Kies je taken', 'Your details': 'Je gegevens', 'Done': 'Klaar',
+'Step {n} of 4: {v}': 'Stap {n} van 4: {v}',
+'No events need helpers right now.': 'Er zijn nu geen activiteiten die helpers zoeken.',
+'New sign-ups appear here first. Join the volunteer list and we will email you when they open.': 'Nieuwe aanmeldingen verschijnen hier als eerste. Meld je aan voor de vrijwilligerslijst, dan mailen we je zodra het kan.',
+'Which event?': 'Welke activiteit?', 'Full, join the waiting list': 'Vol, zet je op de wachtlijst',
+'1 hour': '1 uur', '{n} hours': '{n} uur', 'Other events': 'Andere activiteiten',
+'Tap one or more tasks. Tap a task again to remove it.': 'Tik op een of meer taken. Tik nog eens op een taak om hem weg te halen.',
+'Tasks on the day': 'Taken op de dag zelf', 'Things to bring': 'Dingen om mee te nemen', 'Not sure what to pick?': 'Weet je niet wat je moet kiezen?',
+'Next: your details': 'Volgende: je gegevens', 'Next: your details ({n} task)': 'Volgende: je gegevens ({n} taak)', 'Next: your details ({n} tasks)': 'Volgende: je gegevens ({n} taken)',
+'Change tasks': 'Taken wijzigen', 'So we can send you the confirmation.': 'Zodat we je de bevestiging kunnen sturen.',
+', waiting list': ', wachtlijst', 'Your name': 'Je naam', 'Email': 'E-mail', 'Phone number': 'Telefoonnummer', '(optional)': '(niet verplicht)',
+'Only the event lead sees it, in case plans change on the day.': 'Alleen de organisator ziet het, voor als er op de dag iets verandert.',
+'Anything the organiser should know?': 'Moet de organisator iets weten?',
+'For example: I can only stay until 16:00': 'Bijvoorbeeld: ik kan tot 16:00 blijven', 'Leave this empty': 'Laat dit leeg',
+'We only use your details to organise PTA events. Use the same email each time so your hours add up for your family.': 'We gebruiken je gegevens alleen om PTA-activiteiten te organiseren. Gebruik steeds hetzelfde e-mailadres, dan tellen je uren op voor je gezin.',
+'Sign me up': 'Meld me aan', 'Signing you up...': 'Bezig met aanmelden...',
+'You are signed up': 'Je bent aangemeld', 'You are on the waiting list': 'Je staat op de wachtlijst', 'You were already signed up': 'Je was al aangemeld',
+'Thank you for helping at {v}.': 'Bedankt dat je helpt bij {v}.', 'the PTA': 'de PTA', 'Confirmed': 'Bevestigd',
+'Waiting list, number {n}. We email you if a place opens.': 'Wachtlijst, nummer {n}. We mailen je als er een plek vrijkomt.',
+'Already on your list ({v})': 'Staat al op je lijst ({v})', 'Signed up': 'Aangemeld', 'Waitlist': 'Wachtlijst', 'Attended': 'Geweest',
+'Sign-up number {v}': 'Aanmeldnummer {v}',
+'{n} task closed just before you sent this, so we left it out.': '{n} taak ging net dicht voordat je dit verstuurde, dus die hebben we weggelaten.',
+'{n} tasks closed just before you sent this, so we left them out.': '{n} taken gingen net dicht voordat je dit verstuurde, dus die hebben we weggelaten.',
+'What happens next': 'Wat er nu gebeurt',
+'A confirmation email is on its way, with a link to cancel if plans change.': 'Er is een bevestigingsmail onderweg, met een link om af te zeggen als er iets tussenkomt.',
+'Join the event WhatsApp group to meet the team.': 'Word lid van de WhatsApp-groep van de activiteit om het team te leren kennen.',
+'The email also has the invite link to the PTA WhatsApp Community, if you are not in it yet.': 'In de mail staat ook de uitnodigingslink voor de WhatsApp Community van de PTA, als je daar nog niet in zit.',
+'You get a reminder 2 days before the event.': 'Je krijgt 2 dagen van tevoren een herinnering.',
+'Join the {v} WhatsApp group': 'Word lid van de WhatsApp-groep van {v}',
+'Not on the PTA volunteer list yet? {v} so your hours count for your family.': 'Sta je nog niet op de vrijwilligerslijst van de PTA? {v}, dan tellen je uren mee voor je gezin.',
+'Join it': 'Meld je aan', 'Sign up for something else': 'Meld je voor iets anders aan', 'Back to home': 'Terug naar home',
+'Questions': 'Vragen', 'Do I need any experience?': 'Heb ik ervaring nodig?',
+'No. Most tasks say No experience needed, and the event lead shows you what to do on the day.': 'Nee. Bij de meeste taken staat Geen ervaring nodig, en de organisator laat je op de dag zien wat je moet doen.',
+'How much time does it take?': 'Hoeveel tijd kost het?',
+'Every task shows how long it takes. Most take 1 to 2 hours. We ask each family for about {n} hours over the school year.': 'Bij elke taak staat hoe lang die duurt. De meeste duren 1 tot 2 uur. We vragen elk gezin om ongeveer {n} uur per schooljaar.',
+'Can I sign up for more than one task?': 'Kan ik me voor meer dan één taak aanmelden?',
+'Yes. Tap all the tasks you want before you go to the next step.': 'Ja. Tik alle taken aan die je wilt voordat je naar de volgende stap gaat.',
+'What if I cannot come after all?': 'Wat als ik toch niet kan?',
+'Use the cancel link in your confirmation email. Your place then goes to the next person on the waiting list.': 'Gebruik de afzeglink in je bevestigingsmail. Je plek gaat dan naar de volgende op de wachtlijst.',
+'Can my children come with me?': 'Mogen mijn kinderen mee?',
+'That depends on the task. Ask the event lead in the event WhatsApp group.': 'Dat hangt af van de taak. Vraag het de organisator in de WhatsApp-groep van de activiteit.',
+'What happens to my details?': 'Wat gebeurt er met mijn gegevens?',
+'Only the PTA uses them, to organise events and count volunteer hours. Other parents never see them. Email {v} to change or delete them.': 'Alleen de PTA gebruikt ze, om activiteiten te organiseren en vrijwilligersuren te tellen. Andere ouders zien ze nooit. Mail {v} om ze te wijzigen of te laten verwijderen.',
+'Other ways to help': 'Andere manieren om te helpen',
+'Once a year. Your hours then count for your family.': 'Eén keer per jaar. Je uren tellen dan mee voor je gezin.',
+'Suggest an event': 'Stel een activiteit voor', 'A tradition from your culture, or a new idea.': 'Een traditie uit jouw cultuur, of een nieuw idee.',
+'Claim back money you spent': 'Geld terugvragen dat je hebt uitgegeven', 'For things you bought for a PTA event.': 'Voor dingen die je kocht voor een PTA-activiteit.',
+'Updates from the PTA committee.': 'Nieuws van het PTA-bestuur.',
+'No news yet. Check back after the next committee meeting.': 'Nog geen nieuws. Kijk weer na de volgende bestuursvergadering.',
+'The committee': 'Het bestuur', 'Where the money goes': 'Waar het geld naartoe gaat', 'See who sponsored our events': 'Bekijk wie onze activiteiten sponsorde',
+'For teachers and staff': 'Voor leerkrachten en medewerkers',
+'Need parent helpers for a class activity, or money for a class wish? Send the committee a request. We reply by email, usually within a week.': 'Ouders nodig voor een klassenactiviteit, of geld voor een klassenwens? Stuur het bestuur een verzoek. We antwoorden per e-mail, meestal binnen een week.',
+'Ask the PTA for help': 'Vraag de PTA om hulp', 'Get in touch': 'Contact',
+'Email us at {v}. A committee member replies within a few days.': 'Mail ons op {v}. Een bestuurslid antwoordt binnen een paar dagen.',
+'New to the school? {v}.': 'Nieuw op school? {v}.', 'Read our short guide for new families': 'Lees onze korte uitleg voor nieuwe gezinnen',
+"School year {v}, from the PTA's own records. Updated by itself as money comes in and claims are approved.": 'Schooljaar {v}, uit de eigen administratie van de PTA. Dit wordt vanzelf bijgewerkt als er geld binnenkomt en declaraties worden goedgekeurd.',
+'Raised': 'Opgehaald', 'Spent': 'Uitgegeven', 'Event': 'Activiteit',
+'Local businesses and families who gave prizes, food or their time to our events this year.': 'Lokale bedrijven en gezinnen die dit jaar prijzen, eten of hun tijd gaven aan onze activiteiten.',
+'No sponsors are listed yet.': 'Er staan nog geen sponsors op de lijst.', 'All year': 'Het hele jaar',
+'Would you like to help?': 'Wil je ook helpen?',
+'Shops and businesses can sponsor a raffle prize, food or materials for an event.': 'Winkels en bedrijven kunnen een prijs voor de loterij, eten of materialen voor een activiteit sponsoren.',
+'Email {v}.': 'Mail {v}.',
+'New to IPS?': 'Nieuw op IPS?', 'How the PTA works': 'Hoe de PTA werkt', 'Dutch traditions you will meet': 'Nederlandse tradities die je tegenkomt',
+'Join the volunteer list once a year. We then email you when help is needed, and your hours count for your family.': 'Meld je één keer per jaar aan voor de vrijwilligerslijst. We mailen je dan als er hulp nodig is, en je uren tellen mee voor je gezin.',
+'Your welcome email also has the invite link to the PTA WhatsApp Community.': 'In je welkomstmail staat ook de uitnodigingslink voor de WhatsApp Community van de PTA.',
+'Ask the PTA at {v} for the link to the PTA WhatsApp Community.': 'Vraag de PTA via {v} om de link naar de WhatsApp Community van de PTA.',
+'Questions?': 'Vragen?', 'Every question is welcome, also the ones that feel small.': 'Elke vraag is welkom, ook de vragen die klein voelen.',
+'The parents and teachers of International Primary School Hilversum.': 'De ouders en leerkrachten van International Primary School Hilversum.',
+'Questions? Email {v}': 'Vragen? Mail {v}', 'Our sponsors': 'Onze sponsors', 'For teachers': 'Voor leerkrachten',
+'Enter your name': 'Vul je naam in', 'Enter a valid email, like sara@example.com': 'Vul een geldig e-mailadres in, zoals sara@example.com',
+'Enter a phone number, like 06 12345678, or leave it empty': 'Vul een telefoonnummer in, zoals 06 12345678, of laat het leeg',
+'Pick at least one task first': 'Kies eerst minstens één taak', 'You can pick up to {n} tasks at once': 'Je kunt maximaal {n} taken tegelijk kiezen',
+'Something went wrong. Please try again.': 'Er ging iets mis. Probeer het opnieuw.', 'The connection dropped. Please try again.': 'De verbinding viel weg. Probeer het opnieuw.',
+'Lots of sign-ups from this email in a short time.': 'Veel aanmeldingen vanaf dit e-mailadres in korte tijd.',
+'Sorry, sign-ups for these tasks just closed.': 'Sorry, aanmelden voor deze taken is net gesloten.', 'We reloaded the list for you.': 'We hebben de lijst opnieuw voor je geladen.',
+'Something went wrong on our side.': 'Er ging bij ons iets mis.', 'Please try again in a minute, or email {v}.': 'Probeer het over een minuut opnieuw, of mail {v}.',
+'Test version with made-up data. Emails go to the PTA test inbox, not to families.': 'Testversie met verzonnen gegevens. E-mails gaan naar de testinbox van de PTA, niet naar gezinnen.',
+'Test version with made-up data. Feel free to try it: emails go to the address you enter, marked TEST.': 'Testversie met verzonnen gegevens. Probeer het gerust: e-mails gaan naar het adres dat je invult, met TEST erboven.',
+'Bring it on the day': 'Neem het mee op de dag zelf',
+'Today': 'Vandaag', 'Tomorrow': 'Morgen', 'In {n} days': 'Over {n} dagen', 'In {n} weeks': 'Over {n} weken', 'In {n} months': 'Over {n} maanden',
+'This school year, {f} joined the volunteer list.': 'Dit schooljaar {f} aangemeld voor de vrijwilligerslijst.',
+'This school year, {f} joined the volunteer list, and together you gave {h}.': 'Dit schooljaar {f} aangemeld voor de vrijwilligerslijst, en samen gaven jullie {h}.',
+'This school year, {f} joined the volunteer list, and together you gave {h} at {e}.': 'Dit schooljaar {f} aangemeld voor de vrijwilligerslijst, en samen gaven jullie {h} bij {e}.',
+'{n} family has': 'heeft {n} gezin zich', '{n} families have': 'hebben {n} gezinnen zich',
+'{n} hour': '{n} uur', '{n} event': '{n} activiteit', '{n} events': '{n} activiteiten', 'Thank you.': 'Bedankt.',
+'Bekijk in het Nederlands': 'Bekijk in het Nederlands', 'View in English': 'View in English'
+};
+
+function pickLang() {
+  if (START.lang === 'nl' || START.lang === 'en') return START.lang;
+  try { var s = localStorage.getItem('ptaLang'); if (s === 'nl' || s === 'en') return s; } catch (e) {}
+  return /^nl/i.test(navigator.language || '') ? 'nl' : 'en';
+}
+/** Interface text: the English wording, or its Dutch version. {n}, {v} and friends are filled in. */
+function t(s, v) {
+  var out = LANG === 'nl' && NL[s] ? NL[s] : s;
+  if (v) Object.keys(v).forEach(function (k) { out = out.split('{' + k + '}').join(v[k]); });
+  return out;
+}
+/** Text from the database: Google's Dutch translation (corrected by the committee) when Dutch is on. */
+function c(s) { return LANG === 'nl' && D && D.tr && s && D.tr[String(s).trim()] ? D.tr[String(s).trim()] : (s || ''); }
+function pl(n, one, many, v) { var o = v || {}; o.n = n; return t(n === 1 ? one : many, o); }
+function tm(s) { return LANG === 'nl' ? String(s || '').replace(/ to /g, ' tot ').replace('Bring it on the day', t('Bring it on the day')) : (s || ''); }
+/** Error messages from the server, sentence by sentence. */
+function te(msg) {
+  if (LANG !== 'nl' || !msg) return msg;
+  var parts = String(msg).split('. ');
+  return parts.map(function (x, i) {
+    var sen = i < parts.length - 1 ? x + '.' : x;
+    var m = sen.match(/^Please try again in a minute, or email (.+)\.$/);
+    return m ? t('Please try again in a minute, or email {v}.', { v: m[1] }) : t(sen);
+  }).join(' ');
+}
+
+var NLDAY = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+var NLDY = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
+var NLMON = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+var NLMO = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+function nlDate(key) {
+  var p = String(key || '').split('-').map(Number);
+  if (p.length < 3 || !p[0]) return null;
+  var d = new Date(Date.UTC(p[0], p[1] - 1, p[2], 12));
+  var w = d.getUTCDay();
+  return { wd: NLDY[w], day: String(p[2]), mon: NLMO[p[1] - 1], month: NLMON[p[1] - 1] + ' ' + p[0], long: NLDAY[w] + ' ' + p[2] + ' ' + NLMON[p[1] - 1] + ' ' + p[0], short: p[2] + ' ' + NLMON[p[1] - 1] + ' ' + p[0] };
+}
+/** Date parts of an event in the chosen language. */
+function dd(e) {
+  var n = LANG === 'nl' ? nlDate(e.key) : null;
+  return n || { wd: e.wd, day: e.day, mon: e.mon, month: e.month, long: e.long };
+}
+function soon(e) {
+  if (LANG !== 'nl' || e.days == null) return e.soon || '';
+  var n = e.days;
+  if (n === 0) return t('Today');
+  if (n === 1) return t('Tomorrow');
+  if (n < 14) return t('In {n} days', { n: n });
+  if (n < 63) return t('In {n} weeks', { n: Math.round(n / 7) });
+  return t('In {n} months', { n: Math.round(n / 30.4) });
+}
+function evTime(e) { return tm(e.time); }
+
+function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+function attr(s) { return esc(s).replace(/"/g, '&quot;'); }
+function byId(id) { for (var i = 0; i < D.events.length; i++) if (D.events[i].id === id) return D.events[i]; return null; }
+function openEv(id) { var l = D.signup.events; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+function places(n) { return n === 1 ? t('1 place left') : t('{n} places left', { n: n }); }
+function paras(s) { return String(s || '').split(/\n+/).filter(function (x) { return x.trim(); }).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join(''); }
+function tile(e) { var d = dd(e); return '<span class="tile' + (e.past ? ' past' : '') + '" aria-hidden="true"><span class="day">' + esc(d.day) + '</span><span class="mon">' + esc(d.mon) + '</span></span>'; }
+function backBtn(go, label) { return '<button class="back" type="button" data-go="' + go + '">' + CHEV + esc(label) + '</button>'; }
+function mail(a) { return '<a class="link" target="_top" href="mailto:' + attr(a) + '">' + esc(a) + '</a>'; }
+function linkBtn(go, label) { return '<button class="link" style="background:none;border:0;padding:0;cursor:pointer;font-size:inherit" type="button" data-go="' + go + '">' + esc(label) + '</button>'; }
+
+/* Talks to the script: through Google on the Google page, or with fetch (no Google cookies) on the PTA website. */
+var POST_FN = { signupPageSubmit: 'signup', photoList: 'photos', photoThumbs: 'thumbs', photoFull: 'full', photoUpload: 'upload', photoReview: 'review', photoCodeRequest: 'code' };
+function server(fn, arg, ok, fail) {
+  if (!API) { google.script.run.withSuccessHandler(ok).withFailureHandler(fail)[fn](arg); return; }
+  var get = fn === 'siteData';
+  var url = get ? API + '?api=site&lang=' + encodeURIComponent(arg || 'en') : API;
+  var opts = get ? { credentials: 'omit' } : { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: POST_FN[fn], arg: arg }) };
+  fetch(url, opts).then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(function (d) { if (d && d.apiError) throw new Error(d.apiError); ok(d); })
+    .catch(function (e) { fail(e); });
+}
+
+function readQuery() {
+  var o = {};
+  try {
+    var q = new URLSearchParams(location.search);
+    if (/^(home|events|event|help|news|about|new|thanks|photos)$/.test(q.get('page') || '')) o.page = q.get('page');
+    if (/^[a-z0-9-]{3,60}$/.test(q.get('id') || '')) o.id = q.get('id');
+    if (/^[a-z0-9-]{3,60}$/.test(q.get('event') || '')) o.event = q.get('event');
+    if (q.get('lang') === 'nl' || q.get('lang') === 'en') o.lang = q.get('lang');
+  } catch (e) {}
+  return o;
+}
+
+function histPush(state, q) {
+  if (!API) { try { google.script.history.push(state, q); } catch (e) {} return; }
+  try {
+    var parts = []; for (var k in q) if (q[k]) parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(q[k]));
+    var s = parts.length && !(parts.length === 1 && q.page === 'home') ? '?' + parts.join('&') : location.pathname;
+    if (FIRST) history.replaceState(state, '', s); else history.pushState(state, '', s);
+  } catch (e) {}
+}
+
+function load(then) {
+  server('siteData', LANG, function (d) { D = d; if (then) then(); },
+    function () {
+      view.innerHTML = '<div class="empty"><p><b>' + esc(t('The page could not load right now.')) + '</b></p><p>' + esc(t('Check your internet connection and try again.')) +
+        '</p><button class="btn inline" type="button" data-act="reload">' + esc(t('Try again')) + '</button></div>';
+    });
+}
+
+function go(page, id, keepScroll) {
+  R = { page: page || 'home', id: id || '' };
+  push();
+  render();
+  if (!keepScroll) window.scrollTo(0, 0);
+  var h = view.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+}
+
+function push() {
+  try { var q = { page: R.page }; if (R.id) q.id = R.id; if (LANG === 'nl') q.lang = 'nl'; histPush({ page: R.page, id: R.id }, q); } catch (e) {}
+}
+
+/** The fixed parts of the page: menus, language button, footer, test bar. */
+function chrome() {
+  document.documentElement.lang = LANG;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-l]'), function (el) { el.textContent = t(el.getAttribute('data-l')); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-la]'), function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-la'))); });
+  var b = document.getElementById('lang');
+  if (b) { b.textContent = LANG === 'nl' ? 'EN' : 'NL'; b.setAttribute('aria-label', LANG === 'nl' ? 'View in English' : 'Bekijk in het Nederlands'); b.setAttribute('lang', LANG === 'nl' ? 'en' : 'nl'); }
+  if (D) {
+    document.getElementById('foot').innerHTML = foot();
+    document.getElementById('testbar').innerHTML = D.testMode ? '<div class="testbar"><p>' + esc(t(D.testOwnMail ? 'Test version with made-up data. Feel free to try it: emails go to the address you enter, marked TEST.' : 'Test version with made-up data. Emails go to the PTA test inbox, not to families.')) + '</p></div>' : '';
+  }
+}
+
+function render() {
+  if (!D) return;
+  var fn = { home: vHome, events: vEvents, event: vEvent, help: vHelp, news: vNews, about: vAbout, 'new': vNew, thanks: vThanks, photos: vPhotos }[R.page] || vHome;
+  view.innerHTML = fn();
+  if (R.page === 'photos') afterPhotos();
+  var cur = R.page === 'event' ? 'events' : R.page;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
+    if (b.closest('.tabs') || b.closest('.topnav')) { if (b.getAttribute('data-go') === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  });
+  var titles = { home: 'IPS PTA', events: 'Events', help: 'Help out', news: 'News', about: 'About the PTA', 'new': 'New to IPS', thanks: 'Thank you', photos: 'Event photos' };
+  var ti = R.page === 'event' && byId(R.id) ? c(byId(R.id).name) : t(titles[R.page] || 'IPS PTA');
+  document.title = (ti && ti !== 'IPS PTA' ? ti + ': ' : '') + 'IPS PTA';
+}
+
+function switchLang() {
+  LANG = LANG === 'nl' ? 'en' : 'nl';
+  try { localStorage.setItem('ptaLang', LANG); } catch (e) {}
+  chrome();
+  push();
+  if (LANG === 'nl' && D && !D.tr) {
+    var y = window.scrollY;
+    view.innerHTML = '<p class="loading">' + esc(t('Loading...')) + '</p>';
+    load(function () { chrome(); render(); window.scrollTo(0, y); });
+  } else { var y2 = window.scrollY; render(); window.scrollTo(0, y2); }
+}
+
+function community(lead) {
+  if (!D.links.community) return '';
+  return '<div class="wa"><p>' + esc(lead || t('News, reminders and last-minute requests for help come through the PTA WhatsApp Community.')) +
+    ' ' + esc(t('To keep it safe for our families, the invite link comes by email when you join the volunteer list.')) + '</p>' +
+    (D.links.register ? '<div class="btns"><a class="btn primary" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list to get the link')) + '</a></div>' : '') + '</div>';
+}
+
+function subscribe() {
+  var f = D.feed;
+  if (!f) return '';
+  return '<h2 id="cal">' + esc(t('All PTA events in your calendar')) + '</h2><p>' + esc(t('Add every PTA event to your phone or computer calendar in one go. New events and changes appear by themselves.')) + '</p>' +
+    '<div class="btns"><a class="btn" target="_top" href="' + attr(f.webcal) + '">' + esc(t('iPhone, iPad or Mac')) + '</a><a class="btn" href="' + attr(f.google) + '">' + esc(t('Google Calendar')) + '</a></div>' +
+    '<p class="muted">' + esc(t('Google Calendar can take up to a day to show changes.')) + '</p>' +
+    '<details><summary>' + esc(t('Outlook or another calendar app')) + '</summary><p>' + esc(t('Copy this link. In your calendar app, choose to add a calendar from the internet (it may say subscribe or from URL) and paste it.')) + '</p>' +
+    '<div class="copyrow"><input id="feedurl" readonly aria-label="' + attr(t('Calendar link')) + '" value="' + attr(f.https) + '"><button class="btn" type="button" data-act="copy">' + esc(t('Copy')) + '</button></div><p class="muted" id="copied" role="status"></p></details>';
+}
+
+function statusTag(e) {
+  if (e.past) return '';
+  var tk = e.tickets ? '<span class="tag">' + esc(t('Tickets on sale')) + '</span>' : '';
+  return helperTag(e) + tk;
+}
+
+function helperTag(e) {
+  if (e.signupOpen && e.need > 0) return '<span class="tag need">' + esc(pl(e.need, '{n} helper needed', '{n} helpers needed')) + '</span>';
+  if (e.signupOpen && e.bring > 0) return '<span class="tag need">' + esc(pl(e.bring, '{n} thing to bring', '{n} things to bring')) + '</span>';
+  if (e.signupOpen) return '<span class="tag">' + esc(t('All helper places taken')) + '</span>';
+  return '<span class="tag">' + esc(t('Helper sign-ups open soon')) + '</span>';
+}
+
+function eventRow(e, target) {
+  var d = dd(e);
+  var where = LANG === 'nl' ? [evTime(e), c(e.venue)].filter(Boolean).join(', ') : [e.time, e.venue ? t('at {v}', { v: e.venue }) : ''].filter(Boolean).join(' ');
+  return '<li><button class="row" type="button" ' + (target || 'data-event') + '="' + attr(e.id) + '">' + tile(e) +
+    '<span><span class="rt">' + esc(c(e.name)) + '</span><span class="rm">' + esc(d.wd) + (where ? ', ' + esc(where) : '') + '</span>' + statusTag(e) + '</span>' + CHEV + '</button></li>';
+}
+
+function poster(e) {
+  var d = dd(e);
+  var strip = e.signupOpen && e.need > 0 ? pl(e.need, '{n} helper place still open', '{n} helper places still open') :
+    e.signupOpen && e.bring > 0 ? pl(e.bring, 'Helpers found. {n} thing still to bring', 'Helpers found. {n} things still to bring') :
+    e.signupOpen ? t('All helper places are taken. Thank you!') : t('Helper sign-ups open soon');
+  return '<section class="poster' + (FIRST ? ' intro' : '') + '" aria-label="' + attr(t('Next event: {v}', { v: c(e.name) })) + '">' +
+    '<div class="pd" aria-hidden="true"><span class="wd">' + esc(d.wd) + '</span><span class="day">' + esc(d.day) + '</span><span class="mon">' + esc(d.mon) + '</span></div>' +
+    '<div class="pm"><p class="name">' + esc(c(e.name)) + '</p><p>' + esc(d.long) + (e.time ? '<br>' + esc(evTime(e)) : '') + (e.venue ? '<br>' + esc(c(e.venue)) : '') + '</p></div>' +
+    '<div class="pr"></div>' +
+    '<div class="ps"><span>' + esc(strip) + '</span><span>' + esc(soon(e)) + '</span></div></section>';
+}
+
+function thanksLine(s) {
+  var f = pl(s.families, '{n} family has', '{n} families have');
+  var line = s.hours > 0 ? (s.eventsDone ? t('This school year, {f} joined the volunteer list, and together you gave {h} at {e}.', { f: f, h: pl(s.hours, '{n} hour', '{n} hours'), e: pl(s.eventsDone, '{n} event', '{n} events') }) :
+    t('This school year, {f} joined the volunteer list, and together you gave {h}.', { f: f, h: pl(s.hours, '{n} hour', '{n} hours') })) :
+    t('This school year, {f} joined the volunteer list.', { f: f });
+  return line + ' ' + t('Thank you.');
+}
+
+function vHome() {
+  var up = D.events.filter(function (e) { return !e.past; });
+  var next = up[0];
+  var h = '<div class="home-grid"><div><h1>' + esc(t("What's on at IPS")) + '</h1><p class="lead">' + esc(c(D.text['Welcome'])) + '</p>';
+  if (next) {
+    h += '<h2 class="sr">' + esc(t('Coming up next')) + '</h2>' + poster(next) + '<div class="btns">';
+    if (next.signupOpen && (next.need > 0 || next.bring > 0)) h += '<button class="btn primary" type="button" data-help="' + attr(next.id) + '">' + esc(t('Help out at this event')) + '</button>';
+    if (next.tickets) h += '<a class="btn" href="' + attr(next.tickets.link) + '">' + esc(t('Buy tickets')) + '</a>';
+    h += '<button class="btn" type="button" data-event="' + attr(next.id) + '">' + esc(t('See the details')) + '</button></div>';
+  } else {
+    h += '<div class="empty"><p>' + esc(t('No events are planned yet. New events appear here first.')) + '</p></div>';
+  }
+  h += '</div><div>';
+  var open = up.filter(function (e) { return e.signupOpen; });
+  h += '<h2>' + esc(t('Helpers needed')) + '</h2>';
+  if (open.length) {
+    h += '<p class="muted">' + esc(t('Tap an event to see the tasks and pick one.')) + '</p><ul class="rows">' + open.map(function (e) { return eventRow(e, 'data-help'); }).join('') + '</ul>';
+  } else {
+    h += '<div class="empty"><p>' + esc(t('No helper sign-ups are open right now. Join the volunteer list and we will email you when they open.')) + '</p>' +
+      (D.links.register ? '<a class="btn inline" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a>' : '') + '</div>';
+  }
+  h += '<h2>' + esc(t('Stay in the loop')) + '</h2><ul class="rows">' +
+    '<li><button class="row plain" type="button" data-go="new"><span><span class="rt">' + esc(t('New to IPS? Start here')) + '</span><span class="rm">' + esc(t('How the PTA works and what the Dutch celebrations are about')) + '</span></span>' + CHEV + '</button></li>' +
+    (D.links.community && D.links.register ? '<li><a class="row plain" href="' + attr(D.links.register) + '"><span><span class="rt">' + esc(t('Join the PTA WhatsApp Community')) + '</span><span class="rm">' + esc(t('Join the volunteer list and the invite link comes in your welcome email')) + '</span></span>' + CHEV + '</a></li>' : '') +
+    (D.feed ? '<li><button class="row plain" type="button" data-go="events" data-to="cal"><span><span class="rt">' + esc(t('Add all events to your calendar')) + '</span><span class="rm">' + esc(t('One tap, and new events appear by themselves')) + '</span></span>' + CHEV + '</button></li>' : '') +
+    '</ul>';
+  h += '</div></div>';
+  h += '<h2>' + esc(t('How helping works')) + '</h2><ol class="steps">' +
+    '<li><p><b>' + esc(t('Pick an event and a task.')) + '</b> ' + esc(t('Every task says what it involves and how long it takes.')) + '</p></li>' +
+    '<li><p><b>' + esc(t('Check your email.')) + '</b> ' + esc(t('You get the details straight away, with a link to cancel if plans change.')) + '</p></li>' +
+    '<li><p><b>' + esc(t('Come along on the day.')) + '</b> ' + esc(t('Someone from the PTA shows you what to do. Not sure what to pick? Choose Help wherever needed.')) + '</p></li></ol>';
+  var s = D.stats;
+  if (s.families > 0) h += '<div class="thanks"><p>' + esc(thanksLine(s)) + '</p></div>';
+  if (D.news.length) {
+    h += '<h2>' + esc(t('Latest news')) + '</h2><ul class="rows">' + D.news.slice(0, 3).map(newsItem).join('') + '</ul>' +
+      '<div class="btns"><button class="btn inline" type="button" data-go="news">' + esc(t('All news')) + '</button></div>';
+  }
+  return h;
+}
+
+function newsItem(n) {
+  var nd = LANG === 'nl' && n.key ? nlDate(n.key) : null;
+  return '<li class="news-item"><span class="date">' + esc(nd ? nd.short : n.date) + '</span><h3>' + esc(c(n.title)) + '</h3>' + paras(c(n.text)) +
+    (n.link ? '<p><a class="link" href="' + attr(n.link) + '">' + esc(t('Read more')) + '</a></p>' : '') + '</li>';
+}
+
+function matches(e) {
+  if (FILTER === 'all') return true;
+  var x = String(e.campus || '');
+  if (x === 'Both campuses' || x === 'Off site' || !x) return true;
+  return x.indexOf(FILTER) === 0;
+}
+
+function vEvents() {
+  var h = '<h1>' + esc(t('Events')) + '</h1><p class="lead">' + esc(t('Everything the PTA has planned this school year. Tap an event to see the details.')) + '</p>';
+  var opts = [['all', 'All events'], ['Rembrandt', 'Rembrandt campus (EY to Group 4)'], ['Mondrian', 'Mondrian campus (Group 5 to 8)']];
+  h += '<div class="chips" role="group" aria-label="' + attr(t('Show events for')) + '">' + opts.map(function (o) {
+    return '<button class="chip" type="button" data-filter="' + o[0] + '" aria-pressed="' + (FILTER === o[0]) + '">' + esc(t(o[1])) + '</button>';
+  }).join('') + '</div>';
+  var up = D.events.filter(function (e) { return !e.past && matches(e); });
+  if (!up.length) h += '<div class="empty"><p>' + esc(t('No coming events for this campus yet.')) + '</p></div>';
+  var month = '';
+  var list = '';
+  up.forEach(function (e) {
+    var m = dd(e).month;
+    if (m !== month) { if (list) h += list + '</ul>'; month = m; h += '<h2 class="month">' + esc(month) + '</h2>'; list = '<ul class="rows">'; }
+    list += eventRow(e);
+  });
+  if (list) h += list + '</ul>';
+  h += subscribe();
+  var past = D.events.filter(function (e) { return e.past && matches(e); }).reverse();
+  if (past.length) h += '<h2>' + esc(t('Earlier this year')) + '</h2><ul class="rows">' + past.map(function (e) { return eventRow(e); }).join('') + '</ul>';
+  return h;
+}
+
+function openLine(o) {
+  if (o.need <= 0) return t('All helper places are taken, but you can join a waiting list.');
+  if (LANG !== 'nl') return o.need + ' of ' + o.total + ' helper ' + (o.total === 1 ? 'place' : 'places') + (o.need === 1 ? ' is' : ' are') + ' still open.';
+  var key = o.total === 1 ? '{n} of {t} helper place is still open.' : o.need === 1 ? '{n} of {t} helper places is still open.' : '{n} of {t} helper places are still open.';
+  return t(key, { n: o.need, t: o.total });
+}
+
+function vEvent() {
+  var e = byId(R.id);
+  if (!e) return backBtn('events', t('All events')) + '<h1>' + esc(t('Event not found')) + '</h1><div class="empty"><p>' + esc(t('This event may have moved or been cancelled. See all events for what is coming up.')) +
+    '</p><button class="btn inline" type="button" data-go="events">' + esc(t('See all events')) + '</button></div>';
+  var d = dd(e);
+  var h = backBtn('events', t('All events'));
+  h += '<div class="evhead"><div class="pd" aria-hidden="true"' + (e.past ? ' style="background:var(--stone)"' : '') + '><span class="wd">' + esc(d.wd) + '</span><span class="day">' + esc(d.day) + '</span><span class="mon">' + esc(d.mon) + '</span></div>' +
+    '<div class="pm"><h1 class="name">' + esc(c(e.name)) + '</h1>' + (e.culture ? '<p class="sub">' + esc(c(e.culture)) + '</p>' : (e.type ? '<p class="sub">' + esc(c(e.type)) + '</p>' : '')) + '</div></div>';
+  h += '<div class="narrow"><dl class="facts">' +
+    '<div><dt>' + esc(t('When')) + '</dt><dd>' + esc(d.long) + (e.time ? '<br>' + esc(evTime(e)) : '') + (soon(e) ? '<br><span class="muted">' + esc(soon(e)) + '</span>' : '') + '</dd></div>' +
+    (e.venue ? '<div><dt>' + esc(t('Where')) + '</dt><dd>' + esc(c(e.venue)) + (e.address && e.address !== e.venue ? '<br><span class="muted">' + esc(e.address) + '</span>' : '') +
+      (e.address ? '<br><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(e.address) + '">' + esc(t('Get directions')) + '</a>' : '') + '</dd></div>' : '') +
+    (e.groups ? '<div><dt>' + esc(t('Who for')) + '</dt><dd>' + esc(c(e.groups)) + '</dd></div>' : '') + '</dl>';
+  h += '<h2>' + esc(t('What to expect')) + '</h2>' + (e.description ? '<div class="paras">' + paras(c(e.description)) + '</div>' : '<p>' + esc(t('More details soon.')) + '</p>');
+  if (!e.past && e.tickets) {
+    h += '<h2>' + esc(t('Tickets')) + '</h2><div class="tickets">' + (e.tickets.text ? '<p>' + esc(c(e.tickets.text)) + '</p>' : '') +
+      '<div class="btns" style="margin:0"><a class="btn primary inline" href="' + attr(e.tickets.link) + '">' + esc(t('Buy tickets')) + '</a></div></div>';
+  }
+  if (!e.past) {
+    h += '<h2>' + esc(t('Help at this event')) + '</h2>';
+    var o = openEv(e.id);
+    if (o) {
+      var shifts = o.tasks.filter(function (x) { return x.kind !== 'Donation'; });
+      var bring = o.tasks.filter(function (x) { return x.kind === 'Donation'; });
+      h += '<p>' + esc(openLine(o)) + '</p>';
+      h += '<ul class="tasks">' + shifts.concat(bring).map(function (x) {
+        return '<li><span class="tn">' + esc(c(x.name)) + '</span><br><span class="muted">' + esc(tm(x.when)) + '</span><br>' + (x.left > 0 ? '<span class="tag">' + esc(places(x.left)) + '</span>' : '<span class="tag full">' + esc(t('Full, waiting list open')) + '</span>') + '</li>';
+      }).join('') + '</ul>';
+      h += '<div class="btns"><button class="btn primary" type="button" data-help="' + attr(e.id) + '">' + esc(t('Choose a task')) + '</button></div>';
+    } else {
+      h += '<p>' + esc(t('Sign-ups for helpers open closer to the day. Join the volunteer list and we will email you when they open.')) + '</p>' +
+        (D.links.register ? '<div class="btns"><a class="btn inline" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a></div>' : '');
+    }
+    if (e.rsvp && D.links.rsvp) h += '<h2>' + esc(t('Coming along?')) + '</h2><p>' + esc(t('Tell us how many of you are coming, so we buy the right amount of food.')) + '</p><div class="btns"><a class="btn inline" href="' + attr(D.links.rsvp) + '">' + esc(t('Tell us you are coming')) + '</a></div>';
+    if (e.google || e.ics) {
+      h += '<h2>' + esc(t('Put it in your calendar')) + '</h2><div class="btns">' + (e.google ? '<a class="btn" href="' + attr(e.google) + '">' + esc(t('Google Calendar')) + '</a>' : '') +
+        (e.ics ? '<a class="btn" href="' + attr(e.ics) + '">' + esc(t('Apple or Outlook calendar')) + '</a>' : '') + '</div>';
+    }
+    if (D.photos && e.days === 0) h += '<h2>' + esc(t('Photos')) + '</h2><p>' + esc(t('Took photos today? Add them with your family photo code. The committee checks every photo first.')) + '</p><div class="btns"><button class="btn inline" type="button" data-photos="' + attr(e.id) + '">' + esc(t('Add photos')) + '</button></div>';
+    if (e.share) {
+      var msg = c(e.name) + ', ' + d.long + (e.time ? ', ' + evTime(e) : '') + (e.venue ? ', ' + c(e.venue) : '') + '.\n' + e.share;
+      h += '<h2>' + esc(t('Tell other parents')) + '</h2><p>' + esc(t('Send this event to your class WhatsApp group.')) + '</p><div class="btns"><a class="btn inline" data-share href="https://wa.me/?text=' + attr(encodeURIComponent(msg)) + '">' + esc(t('Share on WhatsApp')) + '</a></div>';
+    }
+  } else {
+    var sp = D.sponsors.filter(function (x) { return x.eventId === e.id; });
+    if (sp.length) h += '<h2>' + esc(t('With thanks to')) + '</h2><ul class="sponsors">' + sp.map(sponsorItem).join('') + '</ul>';
+    if (D.photos) h += '<h2>' + esc(t('Photos')) + '</h2><p>' + esc(t('IPS families can see photos from this event and add their own with the family photo code.')) + '</p><div class="btns"><button class="btn inline" type="button" data-photos="' + attr(e.id) + '">' + esc(t('See and add photos')) + '</button></div>';
+    h += '<h2>' + esc(t('How was it?')) + '</h2><p>' + esc(t('Thank you to everyone who came and helped.')) + '</p>' +
+      (e.recent && (e.feedback || D.links.feedback) ? '<div class="btns"><a class="btn inline" href="' + attr(e.feedback || D.links.feedback) + '">' + esc(t('Give feedback, it takes 2 minutes')) + '</a></div>' : '');
+  }
+  return h + '</div>';
+}
+
+function stepbar() {
+  var labels = ['Pick an event', 'Pick your tasks', 'Your details', 'Done'];
+  var h = '<div class="stepbar" aria-hidden="true">';
+  for (var i = 1; i <= 4; i++) h += '<span class="' + (i <= S.step ? 'on' : '') + '"></span>';
+  return h + '</div><p class="steplabel">' + esc(t('Step {n} of 4: {v}', { n: S.step, v: t(labels[S.step - 1]) })) + '</p>';
+}
+
+function vHelp() {
+  var h = '<div class="narrow"><h1>' + esc(t('Help out')) + '</h1><p class="lead">' + esc(c(D.text['Volunteer intro'])) + '</p>' + stepbar();
+  if (S.step === 1) h += helpEvents();
+  if (S.step === 2) h += helpTasks();
+  if (S.step === 3) h += helpDetails();
+  if (S.step === 4) h += helpDone();
+  if (S.step === 1) h += helpMore();
+  return h + '</div>';
+}
+
+function helpEvents() {
+  var list = D.signup.events;
+  if (!list.length) return '<div class="empty"><p><b>' + esc(t('No events need helpers right now.')) + '</b></p><p>' + esc(t('New sign-ups appear here first. Join the volunteer list and we will email you when they open.')) + '</p>' +
+    (D.links.register ? '<a class="btn inline" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a>' : '') + '</div>';
+  return '<h2>' + esc(t('Which event?')) + '</h2><ul class="rows">' + list.map(function (o) { var e = byId(o.id); return e ? eventRow(e, 'data-pick') : ''; }).join('') + '</ul>';
+}
+
+function taskOpt(x) {
+  var on = S.pick.indexOf(x.id) > -1;
+  var space = x.left > 0 ? '<span class="tag">' + esc(places(x.left)) + '</span>' : '<span class="tag full">' + esc(t('Full, join the waiting list')) + '</span>';
+  var hrs = x.kind === 'Shift' && x.hours ? '<span class="tag">' + esc(x.hours === 1 ? t('1 hour') : t('{n} hours', { n: x.hours })) + '</span>' : '';
+  var good = x.goodFor ? '<span class="tag">' + esc(c(x.goodFor)) + '</span>' : '';
+  return '<button class="opt' + (on ? ' sel' : '') + (x.flex ? ' flex' : '') + '" type="button" role="checkbox" aria-checked="' + on + '" data-t="' + attr(x.id) + '">' +
+    '<span><span class="rt">' + esc(c(x.name)) + '</span><span class="rm">' + esc(tm(x.when)) + '</span>' + (x.what ? '<span class="what" style="display:block">' + esc(c(x.what)) + '</span>' : '') + space + hrs + good + '</span>' +
+    '<span class="box" aria-hidden="true">' + (on ? '<svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3"/></svg>' : '') + '</span></button>';
+}
+
+function helpTasks() {
+  var o = openEv(S.ev); var e = byId(S.ev);
+  if (!o || !e) { S.step = 1; return helpEvents(); }
+  var d = dd(e);
+  var h = (D.signup.events.length > 1 ? '<button class="back" type="button" data-act="to1">' + CHEV + esc(t('Other events')) + '</button>' : '');
+  h += '<h2 style="margin-top:6px">' + esc(c(e.name)) + '</h2><p>' + esc(d.long) + (e.time ? ', ' + esc(evTime(e)) : '') + (e.venue ? '<br>' + esc(c(e.venue)) : '') + '</p>';
+  h += '<p class="muted">' + esc(t('Tap one or more tasks. Tap a task again to remove it.')) + '</p>';
+  var shifts = o.tasks.filter(function (x) { return x.kind !== 'Donation' && !x.flex; });
+  var bring = o.tasks.filter(function (x) { return x.kind === 'Donation'; });
+  var flex = o.tasks.filter(function (x) { return x.flex; });
+  if (shifts.length) h += '<p class="group">' + esc(t('Tasks on the day')) + '</p>' + shifts.map(taskOpt).join('');
+  if (bring.length) h += '<p class="group">' + esc(t('Things to bring')) + '</p>' + bring.map(taskOpt).join('');
+  if (flex.length) h += '<p class="group">' + esc(t('Not sure what to pick?')) + '</p>' + flex.map(taskOpt).join('');
+  var n = S.pick.length;
+  h += '<div class="bar"><p class="err" id="e2" role="alert">' + esc(te(S.err)) + '</p><button class="btn primary" style="width:100%" type="button" data-act="to3">' +
+    esc(n ? pl(n, 'Next: your details ({n} task)', 'Next: your details ({n} tasks)') : t('Next: your details')) + '</button></div>';
+  S.err = '';
+  return h;
+}
+
+function helpDetails() {
+  var o = openEv(S.ev);
+  var h = '<button class="back" type="button" data-act="to2">' + CHEV + esc(t('Change tasks')) + '</button><h2 style="margin-top:6px">' + esc(t('Your details')) + '</h2><p>' + esc(t('So we can send you the confirmation.')) + '</p><div class="chosen">';
+  (o ? o.tasks : []).forEach(function (x) { if (S.pick.indexOf(x.id) > -1) h += '<p><b>' + esc(c(x.name)) + '</b><br><span class="muted">' + esc(tm(x.when)) + (x.left > 0 ? '' : esc(t(', waiting list'))) + '</span></p>'; });
+  h += '</div>';
+  var opt = ' <span class="hint">' + esc(t('(optional)')) + '</span>';
+  h += '<div class="field"><label for="nm">' + esc(t('Your name')) + '</label><input id="nm" autocomplete="name" placeholder="Sara de Vries" value="' + attr(S.name) + '"><p class="err" id="enm" role="alert"></p></div>';
+  h += '<div class="field"><label for="em">' + esc(t('Email')) + '</label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="sara@example.com" value="' + attr(S.email) + '"><p class="err" id="eem" role="alert"></p></div>';
+  h += '<div class="field"><label for="ph">' + esc(t('Phone number')) + opt + '</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12345678" value="' + attr(S.phone) + '"><p class="muted" style="margin:6px 0 0">' + esc(t('Only the event lead sees it, in case plans change on the day.')) + '</p><p class="err" id="eph" role="alert"></p></div>';
+  h += '<div class="field"><label for="nt">' + esc(t('Anything the organiser should know?')) + opt + '</label><textarea id="nt" maxlength="500" placeholder="' + attr(t('For example: I can only stay until 16:00')) + '">' + esc(S.note) + '</textarea></div>';
+  h += '<div class="hp" aria-hidden="true"><label for="ws">' + esc(t('Leave this empty')) + '</label><input id="ws" tabindex="-1" autocomplete="off"></div>';
+  h += '<p class="muted" style="margin-top:16px">' + esc(t('We only use your details to organise PTA events. Use the same email each time so your hours add up for your family.')) + '</p>';
+  h += '<p class="err" id="e3" role="alert"></p><div class="btns"><button class="btn primary" type="button" id="go" data-act="submit">' + esc(t('Sign me up')) + '</button></div>';
+  return h;
+}
+
+function helpDone() {
+  var r = S.result;
+  var signed = r.items.filter(function (i) { return i.status === 'signed'; }).length;
+  var wait = r.items.filter(function (i) { return i.status === 'waitlist'; }).length;
+  var title = signed ? t('You are signed up') : wait ? t('You are on the waiting list') : t('You were already signed up');
+  var h = '<div class="done" role="status"><h2>' + esc(title) + (r.firstName ? ', ' + esc(r.firstName) : '') + '</h2><p>' + esc(t('Thank you for helping at {v}.', { v: r.items.length ? c(r.items[0].event) : t('the PTA') })) + '</p></div>';
+  r.items.forEach(function (i) {
+    var tag = i.status === 'signed' ? '<span class="tag">' + esc(t('Confirmed')) + '</span>' : i.status === 'waitlist' ? '<span class="tag full">' + esc(t('Waiting list, number {n}. We email you if a place opens.', { n: i.position })) + '</span>' :
+      '<span class="tag">' + esc(t('Already on your list ({v})', { v: t(i.already) })) + '</span>';
+    var cal = i.status !== 'waitlist' && (i.google || i.ics) ? '<div class="links">' + (i.google ? '<a href="' + attr(i.google) + '">' + esc(t('Google Calendar')) + '</a>' : '') + (i.ics ? '<a href="' + attr(i.ics) + '">' + esc(t('Apple or Outlook calendar')) + '</a>' : '') + '</div>' : '';
+    var nd = LANG === 'nl' && i.key ? nlDate(i.key) : null;
+    h += '<div class="card"><span class="rt">' + esc(c(i.task)) + '</span><span class="rm">' + esc(nd ? nd.long : i.date) + ', ' + esc(tm(i.when)) + '</span>' + tag + '<p class="muted" style="margin:8px 0 0">' + esc(t('Sign-up number {v}', { v: i.id })) + '</p>' + cal + '</div>';
+  });
+  if (r.skipped) h += '<p class="muted">' + esc(pl(r.skipped, '{n} task closed just before you sent this, so we left it out.', '{n} tasks closed just before you sent this, so we left them out.')) + '</p>';
+  h += '<h2>' + esc(t('What happens next')) + '</h2><ol class="steps"><li><p>' + esc(t('A confirmation email is on its way, with a link to cancel if plans change.')) + '</p></li>' +
+    (r.groups.length ? '<li><p>' + esc(t('Join the event WhatsApp group to meet the team.')) + '</p></li>' : '') +
+    (!r.groups.length && r.onList && D.links.community ? '<li><p>' + esc(t('The email also has the invite link to the PTA WhatsApp Community, if you are not in it yet.')) + '</p></li>' : '') +
+    '<li><p>' + esc(t('You get a reminder 2 days before the event.')) + '</p></li></ol>';
+  h += r.groups.map(function (g) { return '<div class="btns"><a class="btn primary" href="' + attr(g.link) + '">' + esc(t('Join the {v} WhatsApp group', { v: c(g.event) })) + '</a></div>'; }).join('');
+  if (!r.groups.length && !r.onList) h += community(t('Not in the PTA WhatsApp Community yet? That is where we share news and last-minute changes.'));
+  if (D.links.register) h += '<p class="muted" style="margin-top:16px">' + t('Not on the PTA volunteer list yet? {v} so your hours count for your family.', { v: '<a class="link" href="' + attr(D.links.register) + '">' + esc(t('Join it')) + '</a>' }) + '</p>';
+  h += '<div class="btns"><button class="btn" type="button" data-act="again">' + esc(t('Sign up for something else')) + '</button><button class="btn" type="button" data-go="home">' + esc(t('Back to home')) + '</button></div>';
+  return h;
+}
+
+function helpMore() {
+  var m = D.contact || t('the PTA');
+  var faq = [
+    ['Do I need any experience?', t('No. Most tasks say No experience needed, and the event lead shows you what to do on the day.')],
+    ['How much time does it take?', t('Every task shows how long it takes. Most take 1 to 2 hours. We ask each family for about {n} hours over the school year.', { n: D.hoursTarget })],
+    ['Can I sign up for more than one task?', t('Yes. Tap all the tasks you want before you go to the next step.')],
+    ['What if I cannot come after all?', t('Use the cancel link in your confirmation email. Your place then goes to the next person on the waiting list.')],
+    ['Can my children come with me?', t('That depends on the task. Ask the event lead in the event WhatsApp group.')],
+    ['What happens to my details?', t('Only the PTA uses them, to organise events and count volunteer hours. Other parents never see them. Email {v} to change or delete them.', { v: m })]
+  ];
+  var h = '<h2>' + esc(t('Questions')) + '</h2><div class="faq">' + faq.map(function (q) { return '<details><summary>' + esc(t(q[0])) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') + '</div>';
+  var more = [];
+  if (D.links.register) more.push([D.links.register, 'Join the volunteer list', 'Once a year. Your hours then count for your family.']);
+  if (D.links.idea) more.push([D.links.idea, 'Suggest an event', 'A tradition from your culture, or a new idea.']);
+  if (D.links.claim) more.push([D.links.claim, 'Claim back money you spent', 'For things you bought for a PTA event.']);
+  if (more.length) h += '<h2>' + esc(t('Other ways to help')) + '</h2><ul class="rows">' + more.map(function (x) {
+    return '<li><a class="row plain" href="' + attr(x[0]) + '"><span><span class="rt">' + esc(t(x[1])) + '</span><span class="rm">' + esc(t(x[2])) + '</span></span>' + CHEV + '</a></li>';
+  }).join('') + '</ul>';
+  return h;
+}
+
+function vNews() {
+  var h = '<div class="narrow"><h1>' + esc(t('News')) + '</h1><p class="lead">' + esc(t('Updates from the PTA committee.')) + '</p>';
+  h += D.news.length ? '<ul class="rows">' + D.news.map(newsItem).join('') + '</ul>' : '<div class="empty"><p>' + esc(t('No news yet. Check back after the next committee meeting.')) + '</p></div>';
+  return h + '</div>';
+}
+
+function vAbout() {
+  var x = D.text;
+  var roles = String(c(x['Committee']) || '').split(/\n+/).filter(function (r) { return r.trim(); });
+  var h = '<div class="narrow"><h1>' + esc(t('About the PTA')) + '</h1><div class="paras">' + paras(c(x['About'])) + '</div>';
+  if (roles.length) h += '<h2>' + esc(t('The committee')) + '</h2><ul class="roles">' + roles.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>';
+  if (x['Money'] || D.money) h += '<h2>' + esc(t('Where the money goes')) + '</h2>';
+  if (x['Money']) h += '<div class="paras">' + paras(c(x['Money'])) + '</div>';
+  if (D.money) h += moneyBlock(D.money);
+  if (D.sponsors.length) h += '<p>' + linkBtn('thanks', t('See who sponsored our events')) + '</p>';
+  if (D.links.staff) h += '<h2>' + esc(t('For teachers and staff')) + '</h2><p>' + esc(t('Need parent helpers for a class activity, or money for a class wish? Send the committee a request. We reply by email, usually within a week.')) + '</p>' +
+    '<div class="btns"><a class="btn inline" href="' + attr(D.links.staff) + '">' + esc(t('Ask the PTA for help')) + '</a></div>';
+  h += '<h2>' + esc(t('Get in touch')) + '</h2>' + (D.contact ? '<p>' + t('Email us at {v}. A committee member replies within a few days.', { v: mail(D.contact) }) + '</p>' : '');
+  h += community();
+  h += '<p>' + t('New to the school? {v}.', { v: linkBtn('new', t('Read our short guide for new families')) }) + '</p>';
+  if (D.links.register) h += '<div class="btns"><a class="btn inline" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a></div>';
+  return h + '</div>';
+}
+
+function eur(n) {
+  var s = Math.abs(n).toFixed(2).replace(/\.00$/, '');
+  var parts = s.split('.');
+  var nl = LANG === 'nl';
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, nl ? '.' : ',');
+  return (n < 0 ? '-' : '') + '€' + (nl ? ' ' : '') + parts.join(nl ? ',' : '.');
+}
+
+function moneyBlock(m) {
+  var h = '<p>' + esc(t("School year {v}, from the PTA's own records. Updated by itself as money comes in and claims are approved.", { v: m.year })) + '</p>';
+  var r0 = function (n) { return eur(Math.round(n)); };
+  h += '<div class="totals"><div>' + esc(t('Raised')) + '<b>' + r0(m.raised) + '</b></div><div>' + esc(t('Spent')) + '<b>' + r0(m.spent) + '</b></div></div>';
+  if (m.events.length) {
+    h += '<table class="money"><thead><tr><th scope="col">' + esc(t('Event')) + '</th><th scope="col">' + esc(t('Raised')) + '</th><th scope="col">' + esc(t('Spent')) + '</th></tr></thead><tbody>' +
+      m.events.map(function (r) { return '<tr><td>' + esc(c(r.name)) + '</td><td>' + (r.raised ? r0(r.raised) : '') + '</td><td>' + (r.spent ? r0(r.spent) : '') + '</td></tr>'; }).join('') +
+      '</tbody></table>';
+  }
+  return h;
+}
+
+function sponsorItem(x) {
+  var name = x.website ? '<a href="' + attr(x.website) + '">' + esc(x.name) + '</a>' : esc(x.name);
+  return '<li><span class="rt">' + name + '</span>' + (x.gave ? '<span class="rm">' + esc(c(x.gave)) + '</span>' : '') + '</li>';
+}
+
+function vThanks() {
+  var h = '<div class="narrow"><h1>' + esc(t('Thank you')) + '</h1><p class="lead">' + esc(t('Local businesses and families who gave prizes, food or their time to our events this year.')) + '</p>';
+  if (!D.sponsors.length) h += '<div class="empty"><p>' + esc(t('No sponsors are listed yet.')) + '</p></div>';
+  var groups = []; var seen = {};
+  D.sponsors.forEach(function (x) { var k = x.event || ''; if (!seen[k]) { seen[k] = []; groups.push(k); } seen[k].push(x); });
+  groups.forEach(function (k) { h += '<h2>' + esc(k ? c(k) : t('All year')) + '</h2><ul class="sponsors">' + seen[k].map(sponsorItem).join('') + '</ul>'; });
+  h += '<h2>' + esc(t('Would you like to help?')) + '</h2><p>' + esc(t('Shops and businesses can sponsor a raffle prize, food or materials for an event.')) +
+    (D.contact ? ' ' + t('Email {v}.', { v: mail(D.contact) }) : '') + '</p>';
+  return h + '</div>';
+}
+
+function vNew() {
+  var x = D.text;
+  var lines = function (k) { return String(c(x[k]) || '').split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean); };
+  var h = '<div class="narrow"><h1>' + esc(t('New to IPS?')) + '</h1><p class="lead">' + esc(c(x['New to IPS intro'])) + '</p>';
+  var how = lines('How the PTA works');
+  if (how.length) h += '<h2>' + esc(t('How the PTA works')) + '</h2><ul class="points">' + how.map(function (s) { return '<li><p>' + esc(s) + '</p></li>'; }).join('') + '</ul>';
+  var trads = lines('Dutch traditions');
+  if (trads.length) {
+    h += '<h2>' + esc(t('Dutch traditions you will meet')) + '</h2><ul class="trads">' + trads.map(function (s) {
+      var i = s.indexOf(':');
+      var name = i > 0 ? s.slice(0, i).trim() : '';
+      var text = i > 0 ? s.slice(i + 1).trim() : s;
+      var m = name.match(/^(.*?)\s*\(([^)]*)\)$/);
+      return '<li>' + (name ? '<h3>' + esc(m ? m[1] : name) + '</h3>' + (m ? '<span class="when">' + esc(m[2]) + '</span>' : '') : '') + '<p>' + esc(text) + '</p></li>';
+    }).join('') + '</ul>';
+  }
+  h += '<h2>' + esc(t('Stay in the loop')) + '</h2>';
+  if (D.links.register) h += '<p>' + esc(t('Join the volunteer list once a year. We then email you when help is needed, and your hours count for your family.')) +
+    (D.links.community ? ' ' + esc(t('Your welcome email also has the invite link to the PTA WhatsApp Community.')) : '') + '</p><div class="btns"><a class="btn inline" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a></div>';
+  if (!D.links.community && D.contact) h += '<p>' + t('Ask the PTA at {v} for the link to the PTA WhatsApp Community.', { v: mail(D.contact) }) + '</p>';
+  h += subscribe();
+  h += '<h2>' + esc(t('Questions?')) + '</h2><p>' + esc(t('Every question is welcome, also the ones that feel small.')) + (D.contact ? ' ' + t('Email {v}.', { v: mail(D.contact) }) : '') + '</p>';
+  return h + '</div>';
+}
+
+function foot() {
+  return '<div class="foot-in"><span class="word">IPS PTA</span><p>' + esc(t('The parents and teachers of International Primary School Hilversum.')) + '</p>' +
+    (D.contact ? '<p>' + t('Questions? Email {v}', { v: mail(D.contact) }) + '</p>' : '') +
+    '<div class="foot-links"><button type="button" data-go="events">' + esc(t('Events')) + '</button><button type="button" data-go="help">' + esc(t('Help out')) + '</button><button type="button" data-go="news">' + esc(t('News')) + '</button>' +
+    '<button type="button" data-go="new">' + esc(t('New to IPS')) + '</button><button type="button" data-go="about">' + esc(t('About the PTA')) + '</button>' +
+    (D.photos ? '<button type="button" data-go="photos">' + esc(t('Event photos')) + '</button>' : '') +
+    (D.sponsors.length ? '<button type="button" data-go="thanks">' + esc(t('Our sponsors')) + '</button>' : '') +
+    (D.links.staff ? '<a class="link" style="font-size:15px;padding:4px 0" href="' + attr(D.links.staff) + '">' + esc(t('For teachers')) + '</a>' : '') + '</div></div>';
+}
+
+/* ---------------- Event photos ---------------- */
+var PH = { code: loadCode(), data: null, loading: false, err: '', sent: false, thumbs: {}, msg: '', busy: false, lb: null };
+
+function loadCode() { try { return localStorage.getItem('ptaPhotoCode') || ''; } catch (e) { return ''; } }
+function saveCode(v) { PH.code = v; try { if (v) localStorage.setItem('ptaPhotoCode', v); else localStorage.removeItem('ptaPhotoCode'); } catch (e) {} }
+function phErr(code) {
+  return { code: t('That code does not match. Check it and try again.'), busy: t('Too many wrong codes. Wait 10 minutes and try again.'), off: t('The photo page is closed right now.'),
+    consent: t('Please tick the box first.'), event: t('Photos can only be added to recent events.'), file: t('This photo could not be read. Save it as a JPG and try again.'),
+    limit: t('That is a lot of photos for one day. Thank you! Please add the rest tomorrow.') }[code] || t('Something went wrong. Please try again.');
+}
+
+function vPhotos() {
+  var h = '';
+  if (R.id) h += backBtn('photos', t('All photos'));
+  h += '<h1>' + esc(t('Event photos')) + '</h1>';
+  if (!D.photos) return h + '<div class="empty"><p>' + esc(t('The photo page is closed right now.')) + '</p></div>';
+  if (!PH.code) {
+    h += '<p class="lead">' + esc(t('Photos from PTA events, only for IPS families. Type your family photo code to see them and to add your own.')) + '</p>';
+    h += '<div class="field"><label for="pc">' + esc(t('Family photo code')) + '</label><input id="pc" class="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH"><p class="err" id="epc" role="alert">' + esc(PH.err) + '</p></div>';
+    h += '<div class="btns"><button class="btn primary inline" type="button" data-act="phcode">' + esc(t('Show the photos')) + '</button></div>';
+    h += '<h2>' + esc(t('No code?')) + '</h2><p>' + esc(t('Every family on the PTA volunteer list has one. Type the email you joined with and we send you the code.')) + '</p>';
+    h += '<div class="field"><label for="pe">' + esc(t('Email')) + '</label><input id="pe" type="email" autocomplete="email" inputmode="email" placeholder="sara@example.com"></div>';
+    h += '<div class="btns"><button class="btn inline" type="button" data-act="phmail">' + esc(t('Email me the code')) + '</button></div><p class="muted" id="pmsg" role="status">' + (PH.sent ? esc(t('If this email is on the volunteer list, the code is on its way. Check your inbox in a few minutes.')) : '') + '</p>';
+    if (D.links.register) h += '<p>' + esc(t('Not on the volunteer list yet?')) + ' <a class="link" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a></p>';
+    return h;
+  }
+  if (!PH.data) {
+    if (!PH.loading) setTimeout(fetchPhotos, 0);
+    return h + '<p class="loading">' + esc(t('Loading photos...')) + '</p>';
+  }
+  var d = PH.data;
+  if (d.committee) h += '<div class="note"><p>' + esc(t('Committee view. New photos have a yellow border. Approve the ones that follow the school photo consent list and hide the rest. Families only see approved photos.')) + (d.waiting ? ' <b>' + esc(pl(d.waiting, '1 photo is waiting.', '{n} photos are waiting.')) + '</b>' : '') + '</p></div>';
+  var up = d.upload.filter(function (e) { return !R.id || e.id === R.id; });
+  var groups = d.events.filter(function (g) { return !R.id || g.id === R.id; });
+  if (up.length && groups.length) h += '<div class="btns"><button class="btn inline" type="button" data-act="phjump">' + esc(t('Add your photos')) + '</button></div>';
+  if (!groups.length) h += '<div class="empty"><p>' + esc(R.id ? t('No photos from this event yet.') : t('No photos yet. Photos show here once the committee has checked them.')) + '</p></div>';
+  groups.forEach(function (g) {
+    h += '<h2>' + esc(c(g.name)) + '</h2><p class="muted" style="margin:-6px 0 0">' + esc(dd(g).long) + ', ' + esc(pl(g.photos.length, '1 photo', '{n} photos')) + '</p><div class="pgrid">';
+    g.photos.forEach(function (p, i) {
+      var src = PH.thumbs[p.id];
+      h += '<div class="pcell' + (p.status === 'New' ? ' new' : '') + '"><button class="ph" type="button" data-ph="' + attr(p.id) + '" aria-label="' + attr(t('Open photo {i} of {n}', { i: i + 1, n: g.photos.length })) + '">' +
+        '<img alt="" data-thumb="' + attr(p.id) + '"' + (src ? ' src="data:image/jpeg;base64,' + src + '"' : '') + '></button>';
+      if (d.committee && p.status === 'New') h += '<div class="rv"><button class="ok" type="button" data-review="' + attr(p.id) + '" data-st="Approved">' + esc(t('Approve')) + '</button><button type="button" data-review="' + attr(p.id) + '" data-st="Hidden">' + esc(t('Hide')) + '</button></div>';
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  if (up.length) {
+    h += '<h2 id="addph">' + esc(t('Add your photos')) + '</h2><p>' + esc(t('From an event in the last {n} days. The committee checks every photo before other families see it. Photos are made smaller and location details are removed before they are sent.', { n: d.days })) + '</p>';
+    h += '<div class="field"><label for="pev">' + esc(t('Event')) + '</label><select id="pev">' + up.map(function (e) { var x = dd(e); return '<option value="' + attr(e.id) + '">' + esc(x.day + ' ' + x.mon + ', ' + c(e.name)) + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="field"><label for="pf">' + esc(t('Photos')) + ' <span class="hint">' + esc(t('(up to 30 at a time)')) + '</span></label><input id="pf" type="file" accept="image/*" multiple></div>';
+    h += '<label class="check" for="pok"><input type="checkbox" id="pok"><span>' + esc(t('No child whose family said no to photos can be recognised in these photos.')) + '</span></label>';
+    h += '<div class="btns"><button class="btn primary inline" type="button" id="pgo" data-act="phup"' + (PH.busy ? ' disabled' : '') + '>' + esc(t('Add photos')) + '</button></div>';
+    h += '<p id="pprog" role="status" aria-live="polite">' + esc(PH.msg) + '</p>';
+    if (d.pending && !d.committee) h += '<p class="muted">' + esc(pl(d.pending, 'You have 1 photo waiting for a check.', 'You have {n} photos waiting for a check.')) + '</p>';
+  }
+  h += '<p style="margin-top:30px"><button class="link" style="background:none;border:0;padding:0;cursor:pointer;font-size:15px" type="button" data-act="phforget">' + esc(t('Forget the code on this device')) + '</button></p>';
+  return h;
+}
+
+function fetchPhotos() {
+  if (PH.loading || !PH.code) return;
+  PH.loading = true;
+  server('photoList', { code: PH.code }, function (d) {
+    PH.loading = false;
+    if (!d || !d.ok) { PH.err = phErr(d && d.error); if (!d || d.error === 'code' || d.error === 'busy') saveCode(''); if (d && d.error === 'off') D.photos = false; render(); return; }
+    PH.err = ''; PH.data = d; render();
+  }, function () {
+    PH.loading = false;
+    view.innerHTML = '<h1>' + esc(t('Event photos')) + '</h1><div class="empty"><p>' + esc(t('Something went wrong. Please try again.')) + '</p><button class="btn inline" type="button" data-act="reload">' + esc(t('Try again')) + '</button></div>';
+  });
+}
+
+function afterPhotos() {
+  var pc = document.getElementById('pc');
+  if (pc) pc.addEventListener('keydown', function (e) { if (e.key === 'Enter') useCode(); });
+  var need = Array.prototype.map.call(document.querySelectorAll('img[data-thumb]:not([src])'), function (i) { return i.getAttribute('data-thumb'); });
+  for (var k = 0; k < need.length; k += 12) loadThumbs(need.slice(k, k + 12));
+}
+
+function loadThumbs(ids) {
+  server('photoThumbs', { code: PH.code, ids: ids }, function (d) {
+    if (!d || !d.ok) return;
+    Object.keys(d.thumbs).forEach(function (id) {
+      PH.thumbs[id] = d.thumbs[id];
+      var img = document.querySelector('img[data-thumb="' + id + '"]');
+      if (img) img.src = 'data:image/jpeg;base64,' + d.thumbs[id];
+    });
+  }, function () {});
+}
+
+function useCode() {
+  var el = document.getElementById('pc');
+  var v = el ? el.value.toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
+  if (v.length < 6) { PH.err = t('Type the code from your email, for example ABCD-EFGH.'); render(); var p = document.getElementById('pc'); if (p) p.focus(); return; }
+  saveCode(v); PH.err = ''; PH.msg = ''; PH.data = null; render();
+}
+
+function mailCode() {
+  var el = document.getElementById('pe');
+  var v = el ? el.value.trim() : '';
+  var msg = document.getElementById('pmsg');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { if (msg) msg.textContent = t('Check the email address'); return; }
+  if (msg) msg.textContent = t('Sending...');
+  server('photoCodeRequest', { email: v }, function () { PH.sent = true; if (msg) msg.textContent = t('If this email is on the volunteer list, the code is on its way. Check your inbox in a few minutes.'); },
+    function () { if (msg) msg.textContent = t('Something went wrong. Please try again.'); });
+}
+
+function readImage(file) {
+  return new Promise(function (ok, fail) {
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () { ok(img); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); };
+    img.onerror = function () { URL.revokeObjectURL(url); fail(new Error('read')); };
+    img.src = url;
+  });
+}
+
+/* Draws the photo smaller on a canvas and saves it as a new JPEG: this also drops location and camera details. */
+function shrink(img, max, q) {
+  var w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, max / Math.max(w, h));
+  var cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(w * s)); cv.height = Math.max(1, Math.round(h * s));
+  var cx = cv.getContext('2d');
+  cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+  cx.drawImage(img, 0, 0, cv.width, cv.height);
+  return cv.toDataURL('image/jpeg', q).split(',')[1];
+}
+
+function uploadPhotos() {
+  if (PH.busy) return;
+  var f = document.getElementById('pf'), sel = document.getElementById('pev'), ok = document.getElementById('pok'), msg = document.getElementById('pprog'), btn = document.getElementById('pgo');
+  var files = f && f.files ? Array.prototype.slice.call(f.files, 0, 30) : [];
+  if (!files.length) { msg.textContent = t('Choose one or more photos first.'); return; }
+  if (!ok.checked) { msg.textContent = t('Please tick the box first.'); ok.focus(); return; }
+  PH.busy = true; btn.disabled = true;
+  var done = 0, failed = 0, stop = '', i = 0, evId = sel.value;
+  var next = function () {
+    if (i >= files.length || stop) {
+      PH.busy = false;
+      PH.msg = (done ? pl(done, '1 photo added. Thank you! The committee checks it before other families see it.', '{n} photos added. Thank you! The committee checks them before other families see them.') : '') +
+        (failed ? ' ' + pl(failed, '1 photo could not be added.', '{n} photos could not be added.') : '') + (stop ? ' ' + stop : '');
+      if (PH.data && !PH.data.committee) PH.data.pending += done;
+      if (PH.data && PH.data.committee) { PH.data = null; }
+      render();
+      var p = document.getElementById('pprog'); if (p) p.scrollIntoView({ block: 'center' });
+      return;
+    }
+    msg.textContent = t('Adding photo {i} of {n}...', { i: i + 1, n: files.length });
+    var file = files[i++];
+    readImage(file).then(function (img) {
+      var full = shrink(img, 1600, 0.82), small = shrink(img, 480, 0.72);
+      return new Promise(function (res, rej) { server('photoUpload', { code: PH.code, eventId: evId, full: full, thumb: small, consent: true }, res, rej); });
+    }).then(function (r) {
+      if (r && r.ok) done++;
+      else { failed++; if (r && ['limit', 'code', 'busy', 'off', 'event'].indexOf(r.error) > -1) stop = phErr(r.error); }
+      next();
+    }, function () { failed++; next(); });
+  };
+  next();
+}
+
+function reviewPhoto(id, status, btn) {
+  btn.disabled = true;
+  server('photoReview', { code: PH.code, id: id, status: status }, function (r) {
+    if (!r || !r.ok) { btn.disabled = false; return; }
+    PH.data.waiting = Math.max(0, PH.data.waiting - 1);
+    PH.data.events.forEach(function (g) {
+      g.photos = g.photos.filter(function (p) { if (p.id === id) p.status = status; return p.status !== 'Hidden'; });
+    });
+    PH.data.events = PH.data.events.filter(function (g) { return g.photos.length; });
+    var y = window.scrollY; render(); window.scrollTo(0, y);
+  }, function () { btn.disabled = false; });
+}
+
+function photoOrder() {
+  var list = [];
+  PH.data.events.forEach(function (g) { if (!R.id || g.id === R.id) g.photos.forEach(function (p) { list.push(p.id); }); });
+  return list;
+}
+
+function openPhoto(id, from) {
+  closePhoto();
+  var lb = document.createElement('div');
+  lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', t('Photo'));
+  lb.innerHTML = '<p>' + esc(t('Loading photos...')) + '</p><button class="x" type="button">' + esc(t('Close')) + '</button><button class="pv" type="button" aria-label="' + attr(t('Previous photo')) + '">&#8592;</button><button class="nx" type="button" aria-label="' + attr(t('Next photo')) + '">&#8594;</button><p class="cnt"></p>';
+  document.body.appendChild(lb);
+  PH.lb = { el: lb, id: id, from: from };
+  lb.querySelector('.x').addEventListener('click', closePhoto);
+  lb.querySelector('.pv').addEventListener('click', function () { stepPhoto(-1); });
+  lb.querySelector('.nx').addEventListener('click', function () { stepPhoto(1); });
+  lb.querySelector('.x').focus();
+  showPhoto(id);
+}
+
+function showPhoto(id) {
+  var lb = PH.lb; if (!lb) return;
+  lb.id = id;
+  var order = photoOrder(), at = order.indexOf(id);
+  lb.el.querySelector('.cnt').textContent = (at + 1) + ' / ' + order.length;
+  var old = lb.el.querySelector('img, p:not(.cnt)');
+  if (PH.thumbs[id]) { var pre = document.createElement('img'); pre.alt = ''; pre.src = 'data:image/jpeg;base64,' + PH.thumbs[id]; if (old) lb.el.replaceChild(pre, old); old = pre; }
+  server('photoFull', { code: PH.code, id: id }, function (d) {
+    if (!PH.lb || PH.lb.id !== id || !d || !d.ok) return;
+    var img = document.createElement('img'); img.alt = t('Photo {i} of {n}', { i: at + 1, n: order.length }); img.src = 'data:image/jpeg;base64,' + d.data;
+    var cur = lb.el.querySelector('img, p:not(.cnt)'); if (cur) lb.el.replaceChild(img, cur);
+  }, function () {});
+}
+
+function stepPhoto(n) {
+  if (!PH.lb) return;
+  var order = photoOrder(), at = order.indexOf(PH.lb.id);
+  if (!order.length) return;
+  showPhoto(order[(at + n + order.length) % order.length]);
+}
+
+function closePhoto() {
+  if (!PH.lb) return;
+  var from = PH.lb.from;
+  if (PH.lb.el.parentNode) PH.lb.el.parentNode.removeChild(PH.lb.el);
+  PH.lb = null;
+  if (from && document.body.contains(from)) from.focus();
+}
+
+document.addEventListener('keydown', function (e) {
+  if (!PH.lb) return;
+  if (e.key === 'Escape') closePhoto();
+  if (e.key === 'ArrowRight') stepPhoto(1);
+  if (e.key === 'ArrowLeft') stepPhoto(-1);
+});
+
+function startHelp(id) {
+  S.pick = []; S.err = ''; S.result = null;
+  if (id && openEv(id)) { S.ev = id; S.step = 2; } else { S.ev = null; S.step = 1; }
+  go('help');
+}
+
+function saveFields() {
+  var n = document.getElementById('nm'); if (!n) return;
+  S.name = n.value.trim(); S.email = document.getElementById('em').value.trim();
+  S.phone = document.getElementById('ph').value.trim(); S.note = document.getElementById('nt').value.trim();
+}
+
+function submit() {
+  if (S.busy) return;
+  saveFields();
+  var ok = true;
+  var set = function (id, msg) { document.getElementById(id).textContent = msg; ok = false; };
+  if (S.name.length < 2) set('enm', t('Enter your name'));
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(S.email)) set('eem', t('Enter a valid email, like sara@example.com'));
+  if (S.phone && !(/^\+?[0-9 ()\-.]{6,20}$/.test(S.phone) && S.phone.replace(/\D/g, '').length >= 6)) set('eph', t('Enter a phone number, like 06 12345678, or leave it empty'));
+  if (!ok) { var first = view.querySelector('.err:not(:empty)'); if (first) first.previousElementSibling && first.previousElementSibling.focus && first.previousElementSibling.focus(); return; }
+  S.busy = true;
+  var btn = document.getElementById('go'); btn.disabled = true; btn.textContent = t('Signing you up...');
+  server('signupPageSubmit', { taskIds: S.pick, name: S.name, email: S.email, phone: S.phone, note: S.note, website: document.getElementById('ws').value }, function (r) {
+    S.busy = false;
+    if (r && r.ok) { S.result = r; S.step = 4; render(); window.scrollTo(0, 0); load(); return; }
+    if (r && r.closed) { S.pick = []; load(function () { S.step = openEv(S.ev) ? 2 : 1; S.err = r.error; render(); }); return; }
+    btn.disabled = false; btn.textContent = t('Sign me up');
+    var target = r && r.field === 'name' ? 'enm' : r && r.field === 'email' ? 'eem' : r && r.field === 'phone' ? 'eph' : 'e3';
+    document.getElementById(target).textContent = te(r && r.error) || t('Something went wrong. Please try again.');
+  }, function () {
+    S.busy = false; btn.disabled = false; btn.textContent = t('Sign me up');
+    document.getElementById('e3').textContent = t('The connection dropped. Please try again.');
+  });
+}
+
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-go],[data-event],[data-help],[data-pick],[data-filter],[data-t],[data-act],[data-photos],[data-ph],[data-review]');
+  if (!b || !D && !b.hasAttribute('data-act')) return;
+  if (b.hasAttribute('data-go')) {
+    var p = b.getAttribute('data-go'); if (p === 'help') { startHelp(''); } else { go(p); }
+    var to = b.getAttribute('data-to'); var el = to && document.getElementById(to);
+    if (el) { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -80); }
+    return;
+  }
+  if (b.hasAttribute('data-event')) { go('event', b.getAttribute('data-event')); return; }
+  if (b.hasAttribute('data-photos')) { go('photos', b.getAttribute('data-photos')); return; }
+  if (b.hasAttribute('data-ph')) { openPhoto(b.getAttribute('data-ph'), b); return; }
+  if (b.hasAttribute('data-review')) { reviewPhoto(b.getAttribute('data-review'), b.getAttribute('data-st'), b); return; }
+  if (b.hasAttribute('data-help')) { startHelp(b.getAttribute('data-help')); return; }
+  if (b.hasAttribute('data-pick')) { S.ev = b.getAttribute('data-pick'); S.pick = []; S.step = 2; render(); window.scrollTo(0, 0); return; }
+  if (b.hasAttribute('data-filter')) { FILTER = b.getAttribute('data-filter'); render(); return; }
+  if (b.hasAttribute('data-t')) {
+    var id = b.getAttribute('data-t'); var i = S.pick.indexOf(id);
+    if (i > -1) S.pick.splice(i, 1);
+    else if (S.pick.length < D.signup.maxTasks) S.pick.push(id);
+    else S.err = t('You can pick up to {n} tasks at once', { n: D.signup.maxTasks });
+    var y = window.scrollY; render(); window.scrollTo(0, y);
+    var again = view.querySelector('[data-t="' + id.replace(/"/g, '') + '"]'); if (again) again.focus({ preventScroll: true });
+    return;
+  }
+  var a = b.getAttribute('data-act');
+  if (a === 'lang') { switchLang(); return; }
+  if (a === 'reload') { view.innerHTML = '<p class="loading">' + esc(t('Loading...')) + '</p>'; load(start); }
+  if (a === 'to1') { S.step = 1; S.pick = []; render(); window.scrollTo(0, 0); }
+  if (a === 'to2') { saveFields(); S.step = 2; render(); window.scrollTo(0, 0); }
+  if (a === 'to3') { if (!S.pick.length) { S.err = t('Pick at least one task first'); render(); var e2 = document.getElementById('e2'); if (e2) e2.scrollIntoView({ block: 'center' }); return; } S.step = 3; render(); window.scrollTo(0, 0); }
+  if (a === 'submit') submit();
+  if (a === 'copy') {
+    var inp = document.getElementById('feedurl'); var msg = document.getElementById('copied');
+    var done = function () { msg.textContent = t('Copied. Now paste it in your calendar app.'); };
+    var old = function () { inp.focus(); inp.select(); try { document.execCommand('copy'); done(); } catch (e) { msg.textContent = t('Select the link and copy it.'); } };
+    try { navigator.clipboard.writeText(inp.value).then(done, old); } catch (e) { old(); }
+  }
+  if (a === 'phcode') { useCode(); return; }
+  if (a === 'phmail') { mailCode(); return; }
+  if (a === 'phup') { uploadPhotos(); return; }
+  if (a === 'phforget') { saveCode(''); PH.data = null; PH.err = ''; PH.msg = ''; render(); return; }
+  if (a === 'phjump') { var to = document.getElementById('addph'); if (to) { to.scrollIntoView({ block: 'start' }); window.scrollBy(0, -80); var sel = document.getElementById('pev'); if (sel) sel.focus({ preventScroll: true }); } return; }
+  if (a === 'again') { S.step = 1; S.pick = []; S.ev = null; S.note = ''; S.result = null; render(); window.scrollTo(0, 0); }
+});
+
+document.addEventListener('click', function (ev) {
+  if (!API) return;
+  var a = ev.target.closest && ev.target.closest('a[href]');
+  var href = a ? a.getAttribute('href') || '' : '';
+  if (!/\/macros\/.*[?&]ics=/.test(href)) return;
+  ev.preventDefault();
+  fetch(href, { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function (txt) {
+    var u = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' }));
+    var l = document.createElement('a'); l.href = u; l.download = 'ips-pta.ics'; l.target = '_self';
+    document.body.appendChild(l); l.click();
+    setTimeout(function () { URL.revokeObjectURL(u); l.parentNode && l.parentNode.removeChild(l); }, 4000);
+  }).catch(function () { window.open(href, '_blank'); });
+}, true);
+
+document.addEventListener('input', function (ev) {
+  var map = { nm: 'enm', em: 'eem', ph: 'eph' };
+  var k = map[ev.target.id]; if (k) { var el = document.getElementById(k); if (el) el.textContent = ''; }
+});
+
+function start() {
+  chrome();
+  var onHist = function (p) {
+    p = p || {};
+    R = { page: p.page || 'home', id: p.id || '' };
+    if (R.page === 'help' && S.step === 4) S.step = 1;
+    render();
+  };
+  if (API) window.addEventListener('popstate', function (e) { onHist(e.state || readQuery()); });
+  else try { google.script.history.setChangeHandler(function (e) { onHist(e.state || (e.location && e.location.parameter)); }); } catch (err) {}
+  if (START.event) { S.ev = START.event; S.step = openEv(START.event) ? 2 : 1; R = { page: 'help', id: '' }; }
+  else if (START.page) { R = { page: START.page, id: START.id || '' }; }
+  render();
+  FIRST = false;
+}
+
+chrome();
+if (LANG === 'nl') view.innerHTML = '<p class="loading">' + esc(t('Loading...')) + '</p>';
+load(start);
+
+</script>
+</body>
+</html>
