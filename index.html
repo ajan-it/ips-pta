@@ -179,6 +179,7 @@ details p{margin:0 0 16px;max-width:38em}
 .totals{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#000;border:4px solid #000;margin:14px 0}
 .totals div{background:#fff;padding:14px 16px;min-width:0}
 .totals div:first-child{background:var(--yellow)}
+.totals div:last-child:nth-child(odd){grid-column:1/-1}
 .totals b{display:block;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:24px;color:#000;line-height:1.1;overflow-wrap:anywhere}
 @media (min-width:860px){.totals b{font-size:34px}}
 .sponsors{list-style:none;margin:0;padding:0;border-top:3px solid #000}
@@ -205,6 +206,25 @@ input[type=file]{min-height:0;padding:14px;border-style:dashed;font-size:16px}
 .lb .cnt{position:absolute;left:0;right:0;bottom:28px;text-align:center;color:#fff;font-size:15px;margin:0;pointer-events:none}
 .note{border:3px solid #000;border-left:18px solid var(--yellow);padding:14px 16px;margin:14px 0}
 .note p{margin:0}
+.poster-print{border:6px solid #000;padding:22px;max-width:780px;margin:6px 0 0;background:#fff}
+.pp-head{display:flex;gap:16px;align-items:center;border-bottom:6px solid #000;padding-bottom:16px;margin-bottom:18px}
+.pp-date{background:var(--yellow);border:4px solid #000;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:26px;padding:10px 14px;white-space:nowrap;color:#000}
+.pp-head h1{margin:0;font-size:38px;line-height:1.05}
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pp-card{border:4px solid #000;padding:16px;text-align:center}
+.pp-card.ck{border-top:18px solid var(--blue)}
+.pp-card.pf{border-top:18px solid var(--red)}
+.pp-card h2{margin:0 0 4px;font-size:25px}
+.pp-card p{margin:0 0 10px;font-size:16px}
+.pp-card .nl{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.pp-card svg{width:100%;height:auto;max-width:250px}
+.pp-code{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:20px;letter-spacing:.08em;margin:6px 0 0!important}
+.pp-foot{margin:16px 0 0;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:18px}
+.radio{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;margin:10px 0 0;font-size:16px;cursor:pointer}
+.radio input{width:26px;height:26px;min-height:0;margin:2px 0 0;padding:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--blue)}
+.check .desc,.radio .desc{display:block;color:var(--muted);font-size:15px}
+@media (max-width:620px){.pp-grid{grid-template-columns:1fr}.pp-head h1{font-size:30px}}
+@media print{.top,.tabs,#testbar,.foot,.skip,.noprint,.back{display:none!important}body{padding:0}.wrap{padding:0;max-width:none}.poster-print{border-width:5px;max-width:none}@page{size:A4;margin:10mm}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){
   .poster.intro>*{animation:block .5s cubic-bezier(.2,.7,.2,1) both}
@@ -355,6 +375,82 @@ var NL = {
 'Apple or Outlook calendar': 'Apple- of Outlook-agenda', 'With thanks to': 'Met dank aan', 'How was it?': 'Hoe was het?',
 'Thank you to everyone who came and helped.': 'Bedankt aan iedereen die kwam en hielp.',
 'Give feedback, it takes 2 minutes': 'Geef je mening, het duurt 2 minuten',
+'Ask the PTA': 'Vraag het de PTA',
+'Help run the PTA': 'Help mee in de PTA',
+'Check in': 'Aanmelden',
+'QR poster': 'QR-poster',
+'How it went': 'Hoe het ging',
+'parent helped': 'ouder hielp mee',
+'parents helped': 'ouders hielpen mee',
+'helper hours': 'uren hulp',
+'score from {n} families': 'cijfer van {n} gezinnen',
+'raised': 'opgehaald',
+'This school year so far': 'Dit schooljaar tot nu toe',
+'events held': 'activiteiten',
+'families helped': 'gezinnen hielpen mee',
+'The PTA is run by parents like you. Try a role for one event to see if it suits you.': 'De PTA wordt gerund door ouders zoals jij. Probeer een rol bij één activiteit en kijk of het bij je past.',
+'Ask the PTA a question': 'Stel de PTA een vraag',
+'This check-in link does not work. Scan the QR code on the poster again.': 'Deze aanmeldlink werkt niet. Scan de QR-code op de poster opnieuw.',
+'Check-in for this event has closed. Thank you for helping!': 'Aanmelden voor deze activiteit is gesloten. Bedankt voor je hulp!',
+'This event was not found.': 'Deze activiteit is niet gevonden.',
+'Too many tries. Wait 10 minutes and try again.': 'Te vaak geprobeerd. Wacht 10 minuten en probeer het opnieuw.',
+'We could not find a sign-up with this email for this event. Use the email you signed up with.': 'We vinden geen aanmelding met dit e-mailadres voor deze activiteit. Gebruik het e-mailadres waarmee je je aanmeldde.',
+'Scan the QR code on the poster at the event to check in.': 'Scan de QR-code op de poster bij de activiteit om je aan te melden.',
+'You are already checked in': 'Je bent al aangemeld',
+'Checked in for: {v}.': 'Aangemeld voor: {v}.',
+'Your hours are added tomorrow morning and you get a thank-you email.': 'Je uren worden morgenochtend bijgeschreven en je krijgt een bedankmail.',
+'Taking photos today? Add them later with your family photo code.': 'Maak je vandaag foto\'s? Voeg ze later toe met je gezinscode.',
+'Check-in opens on the day of the event.': 'Aanmelden kan op de dag van de activiteit.',
+'Helping today? Check in so your hours count for your family.': 'Help je vandaag mee? Meld je aan, dan tellen je uren voor je gezin.',
+'The email you signed up with': 'Het e-mailadres waarmee je je aanmeldde',
+'Helped without signing up? Tell us here so your hours count:': 'Meegeholpen zonder aanmelding? Laat het ons weten, dan tellen je uren:',
+'Log your help': 'Geef je hulp door',
+'Check me in': 'Meld me aan',
+'Checking you in...': 'Bezig met aanmelden...',
+'This poster link is not complete. Use the link from the event lead email.': 'Deze posterlink is niet compleet. Gebruik de link uit de mail aan de organisator.',
+'Print the poster': 'Print de poster',
+'Put it where helpers arrive. A4, colour or black and white.': 'Hang hem op waar de helpers binnenkomen. A4, in kleur of zwart-wit.',
+'Helping today?': 'Help je vandaag mee?',
+'Scan to check in. Your helper hours count automatically.': 'Scan om je aan te melden. Je uren tellen vanzelf mee.',
+'Took photos?': 'Foto\'s gemaakt?',
+'Scan to share them with IPS families. The committee checks every photo first.': 'Scan om ze te delen met IPS-gezinnen. Het bestuur bekijkt eerst elke foto.',
+'Thank you, we got your question': 'Bedankt, we hebben je vraag ontvangen',
+'A committee member answers by email, usually within a week.': 'Een bestuurslid antwoordt per e-mail, meestal binnen een week.',
+'Ask something else': 'Iets anders vragen',
+'A question about events, helping out or money? Ask the committee here instead of in a busy WhatsApp group. We answer by email, usually within a week.': 'Een vraag over activiteiten, meehelpen of geld? Stel hem hier aan het bestuur in plaats van in een drukke WhatsApp-groep. We antwoorden per e-mail, meestal binnen een week.',
+'Topic': 'Onderwerp',
+'Helping out': 'Meehelpen',
+'Money': 'Geld',
+'Something else': 'Iets anders',
+'Your question': 'Je vraag',
+'Send my question': 'Verstuur mijn vraag',
+'Type your question': 'Typ je vraag',
+'Chair': 'Voorzitter',
+'Leads committee meetings and is the main contact with the school.': 'Leidt de bestuursvergaderingen en is het eerste aanspreekpunt voor de school.',
+'Secretary': 'Secretaris',
+'Agendas, meeting notes and a tidy shared Drive.': 'Agenda, notulen en een opgeruimde gedeelde Drive.',
+'Treasurer': 'Penningmeester',
+'Bank account, claims and the budget.': 'Bankrekening, declaraties en de begroting.',
+'Event planning lead': 'Coördinator activiteiten',
+'Plans the year of events with the school and finds event leads.': 'Plant het jaar aan activiteiten met de school en zoekt organisatoren.',
+'Volunteer coordinator': 'Coördinator vrijwilligers',
+'Volunteer calls, sign-ups and thanking helpers.': 'Oproepen voor vrijwilligers, aanmeldingen en helpers bedanken.',
+'Communications lead': 'Communicatie',
+'Website text, WhatsApp announcements, posters and photos.': 'Websiteteksten, WhatsApp-berichten, posters en foto\'s.',
+'Event lead for one event': 'Organisator van één activiteit',
+'Runs one event, with help from the committee.': 'Organiseert één activiteit, met hulp van het bestuur.',
+'Class rep': 'Klassenouder',
+'Passes PTA news to your class group and brings questions back.': 'Geeft PTA-nieuws door aan de klasgroep en brengt vragen terug.',
+'Try a role for one event': 'Een rol proberen bij één activiteit',
+'Join the committee next school year': 'Volgend schooljaar in het bestuur',
+'Not sure yet, tell me more': 'Weet ik nog niet, vertel me meer',
+'Thank you!': 'Bedankt!',
+'A committee member contacts you within a week to talk about it.': 'Een bestuurslid neemt binnen een week contact met je op.',
+'The PTA is run by parents like you, and every year some roles open up. The easiest way to find out if a role suits you is to try it for one event, next to the person doing it now.': 'De PTA wordt gerund door ouders zoals jij, en elk jaar komen er rollen vrij. Probeer een rol het makkelijkst bij één activiteit, naast degene die het nu doet.',
+'Which roles interest you?': 'Welke rollen spreken je aan?',
+'How would you like to start?': 'Hoe wil je beginnen?',
+'Anything we should know?': 'Moeten we nog iets weten?',
+'Send': 'Versturen',
 'Event photos': 'Foto\'s van activiteiten',
 'Photos': 'Foto\'s',
 'IPS families can see photos from this event and add their own with the family photo code.': 'IPS-gezinnen kunnen met hun gezinscode foto\'s van deze activiteit bekijken en hun eigen foto\'s toevoegen.',
@@ -564,7 +660,8 @@ function mail(a) { return '<a class="link" target="_top" href="mailto:' + attr(a
 function linkBtn(go, label) { return '<button class="link" style="background:none;border:0;padding:0;cursor:pointer;font-size:inherit" type="button" data-go="' + go + '">' + esc(label) + '</button>'; }
 
 /* Talks to the script: through Google on the Google page, or with fetch (no Google cookies) on the PTA website. */
-var POST_FN = { signupPageSubmit: 'signup', photoList: 'photos', photoThumbs: 'thumbs', photoFull: 'full', photoUpload: 'upload', photoReview: 'review', photoCodeRequest: 'code' };
+var POST_FN = { signupPageSubmit: 'signup', photoList: 'photos', photoThumbs: 'thumbs', photoFull: 'full', photoUpload: 'upload', photoReview: 'review', photoCodeRequest: 'code',
+  checkinInfo: 'checkinInfo', checkin: 'checkin', askPta: 'ask', roleInterest: 'role' };
 function server(fn, arg, ok, fail) {
   if (!API) { google.script.run.withSuccessHandler(ok).withFailureHandler(fail)[fn](arg); return; }
   var get = fn === 'siteData';
@@ -579,7 +676,8 @@ function readQuery() {
   var o = {};
   try {
     var q = new URLSearchParams(location.search);
-    if (/^(home|events|event|help|news|about|new|thanks|photos)$/.test(q.get('page') || '')) o.page = q.get('page');
+    if (/^(home|events|event|help|news|about|new|thanks|photos|ask|roles|checkin|poster)$/.test(q.get('page') || '')) o.page = q.get('page');
+    if (/^[A-Za-z0-9]{4}$/.test(q.get('c') || '')) o.c = q.get('c').toUpperCase();
     if (/^[a-z0-9-]{3,60}$/.test(q.get('id') || '')) o.id = q.get('id');
     if (/^[a-z0-9-]{3,60}$/.test(q.get('event') || '')) o.event = q.get('event');
     if (q.get('lang') === 'nl' || q.get('lang') === 'en') o.lang = q.get('lang');
@@ -613,7 +711,7 @@ function go(page, id, keepScroll) {
 }
 
 function push() {
-  try { var q = { page: R.page }; if (R.id) q.id = R.id; if (LANG === 'nl') q.lang = 'nl'; histPush({ page: R.page, id: R.id }, q); } catch (e) {}
+  try { var q = { page: R.page }; if (R.id) q.id = R.id; if ((R.page === 'checkin' || R.page === 'poster') && CK.code) q.c = CK.code; if (LANG === 'nl') q.lang = 'nl'; histPush({ page: R.page, id: R.id }, q); } catch (e) {}
 }
 
 /** The fixed parts of the page: menus, language button, footer, test bar. */
@@ -631,14 +729,16 @@ function chrome() {
 
 function render() {
   if (!D) return;
-  var fn = { home: vHome, events: vEvents, event: vEvent, help: vHelp, news: vNews, about: vAbout, 'new': vNew, thanks: vThanks, photos: vPhotos }[R.page] || vHome;
+  var fn = { home: vHome, events: vEvents, event: vEvent, help: vHelp, news: vNews, about: vAbout, 'new': vNew, thanks: vThanks, photos: vPhotos,
+    ask: vAsk, roles: vRoles, checkin: vCheckin, poster: vPoster }[R.page] || vHome;
   view.innerHTML = fn();
   if (R.page === 'photos') afterPhotos();
   var cur = R.page === 'event' ? 'events' : R.page;
   Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
     if (b.closest('.tabs') || b.closest('.topnav')) { if (b.getAttribute('data-go') === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   });
-  var titles = { home: 'IPS PTA', events: 'Events', help: 'Help out', news: 'News', about: 'About the PTA', 'new': 'New to IPS', thanks: 'Thank you', photos: 'Event photos' };
+  var titles = { home: 'IPS PTA', events: 'Events', help: 'Help out', news: 'News', about: 'About the PTA', 'new': 'New to IPS', thanks: 'Thank you', photos: 'Event photos',
+    ask: 'Ask the PTA', roles: 'Help run the PTA', checkin: 'Check in', poster: 'QR poster' };
   var ti = R.page === 'event' && byId(R.id) ? c(byId(R.id).name) : t(titles[R.page] || 'IPS PTA');
   document.title = (ti && ti !== 'IPS PTA' ? ti + ': ' : '') + 'IPS PTA';
 }
@@ -838,6 +938,14 @@ function vEvent() {
       h += '<h2>' + esc(t('Tell other parents')) + '</h2><p>' + esc(t('Send this event to your class WhatsApp group.')) + '</p><div class="btns"><a class="btn inline" data-share href="https://wa.me/?text=' + attr(encodeURIComponent(msg)) + '">' + esc(t('Share on WhatsApp')) + '</a></div>';
     }
   } else {
+    var w = e.wrap;
+    if (w && (w.helpers || w.hours || w.rating)) {
+      h += '<h2>' + esc(t('How it went')) + '</h2><div class="totals">' +
+        (w.helpers ? '<div><b>' + w.helpers + '</b>' + esc(pl(w.helpers, 'parent helped', 'parents helped')) + '</div>' : '') +
+        (w.hours ? '<div><b>' + esc(nf(w.hours)) + '</b>' + esc(t('helper hours')) + '</div>' : '') +
+        (w.rating ? '<div><b>' + esc(nf(w.rating)) + '/5</b>' + esc(t('score from {n} families', { n: w.ratings })) + '</div>' : '') +
+        (w.raised ? '<div><b>' + esc(eur(w.raised)) + '</b>' + esc(t('raised')) + '</div>' : '') + '</div>';
+    }
     var sp = D.sponsors.filter(function (x) { return x.eventId === e.id; });
     if (sp.length) h += '<h2>' + esc(t('With thanks to')) + '</h2><ul class="sponsors">' + sp.map(sponsorItem).join('') + '</ul>';
     if (D.photos) h += '<h2>' + esc(t('Photos')) + '</h2><p>' + esc(t('IPS families can see photos from this event and add their own with the family photo code.')) + '</p><div class="btns"><button class="btn inline" type="button" data-photos="' + attr(e.id) + '">' + esc(t('See and add photos')) + '</button></div>';
@@ -973,7 +1081,11 @@ function vAbout() {
   var x = D.text;
   var roles = String(c(x['Committee']) || '').split(/\n+/).filter(function (r) { return r.trim(); });
   var h = '<div class="narrow"><h1>' + esc(t('About the PTA')) + '</h1><div class="paras">' + paras(c(x['About'])) + '</div>';
+  var y = D.year;
+  if (y && (y.events || y.hours)) h += '<h2>' + esc(t('This school year so far')) + '</h2><div class="totals"><div><b>' + y.events + '</b>' + esc(t('events held')) + '</div><div><b>' + y.hours + '</b>' + esc(t('helper hours')) + '</div>' +
+    '<div><b>' + y.families + '</b>' + esc(t('families helped')) + '</div></div>';
   if (roles.length) h += '<h2>' + esc(t('The committee')) + '</h2><ul class="roles">' + roles.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>';
+  h += '<p>' + esc(t('The PTA is run by parents like you. Try a role for one event to see if it suits you.')) + '</p><div class="btns"><button class="btn inline" type="button" data-go="roles">' + esc(t('Help run the PTA')) + '</button></div>';
   if (x['Money'] || D.money) h += '<h2>' + esc(t('Where the money goes')) + '</h2>';
   if (x['Money']) h += '<div class="paras">' + paras(c(x['Money'])) + '</div>';
   if (D.money) h += moneyBlock(D.money);
@@ -981,6 +1093,7 @@ function vAbout() {
   if (D.links.staff) h += '<h2>' + esc(t('For teachers and staff')) + '</h2><p>' + esc(t('Need parent helpers for a class activity, or money for a class wish? Send the committee a request. We reply by email, usually within a week.')) + '</p>' +
     '<div class="btns"><a class="btn inline" href="' + attr(D.links.staff) + '">' + esc(t('Ask the PTA for help')) + '</a></div>';
   h += '<h2>' + esc(t('Get in touch')) + '</h2>' + (D.contact ? '<p>' + t('Email us at {v}. A committee member replies within a few days.', { v: mail(D.contact) }) + '</p>' : '');
+  h += '<div class="btns"><button class="btn inline" type="button" data-go="ask">' + esc(t('Ask the PTA a question')) + '</button></div>';
   h += community();
   h += '<p>' + t('New to the school? {v}.', { v: linkBtn('new', t('Read our short guide for new families')) }) + '</p>';
   if (D.links.register) h += '<div class="btns"><a class="btn inline" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a></div>';
@@ -1054,6 +1167,7 @@ function foot() {
     '<div class="foot-links"><button type="button" data-go="events">' + esc(t('Events')) + '</button><button type="button" data-go="help">' + esc(t('Help out')) + '</button><button type="button" data-go="news">' + esc(t('News')) + '</button>' +
     '<button type="button" data-go="new">' + esc(t('New to IPS')) + '</button><button type="button" data-go="about">' + esc(t('About the PTA')) + '</button>' +
     (D.photos ? '<button type="button" data-go="photos">' + esc(t('Event photos')) + '</button>' : '') +
+    '<button type="button" data-go="ask">' + esc(t('Ask the PTA')) + '</button><button type="button" data-go="roles">' + esc(t('Help run the PTA')) + '</button>' +
     (D.sponsors.length ? '<button type="button" data-go="thanks">' + esc(t('Our sponsors')) + '</button>' : '') +
     (D.links.staff ? '<a class="link" style="font-size:15px;padding:4px 0" href="' + attr(D.links.staff) + '">' + esc(t('For teachers')) + '</a>' : '') + '</div></div>';
 }
@@ -1289,6 +1403,327 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowLeft') stepPhoto(-1);
 });
 
+/* Small QR code maker for the PTA poster: byte mode, error correction level M, versions 1 to 10
+   (links up to 213 characters). Written for this site, following the QR standard (ISO/IEC 18004).
+   qrMatrix(text) gives rows of true (dark) and false (light); qrSvg(text, px) gives an SVG picture. */
+var QR_ECC_M = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+var QR_BLOCKS_M = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+
+function qrRawModules(v) {
+  var r = (16 * v + 128) * v + 64;
+  if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
+  return r;
+}
+function qrDataCodewords(v) { return Math.floor(qrRawModules(v) / 8) - QR_ECC_M[v] * QR_BLOCKS_M[v]; }
+function qrAlign(v) {
+  if (v === 1) return [];
+  var n = Math.floor(v / 7) + 2, size = v * 4 + 17;
+  var step = Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2, out = [6];
+  for (var p = size - 7; out.length < n; p -= step) out.splice(1, 0, p);
+  return out;
+}
+function qrMul(x, y) {
+  var z = 0;
+  for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; }
+  return z;
+}
+function qrDivisor(deg) {
+  var r = [], root = 1, i, j;
+  for (i = 0; i < deg - 1; i++) r.push(0);
+  r.push(1);
+  for (i = 0; i < deg; i++) {
+    for (j = 0; j < r.length; j++) { r[j] = qrMul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; }
+    root = qrMul(root, 2);
+  }
+  return r;
+}
+function qrRemainder(data, div) {
+  var r = div.map(function () { return 0; });
+  data.forEach(function (b) {
+    var f = b ^ r.shift();
+    r.push(0);
+    div.forEach(function (c, i) { r[i] ^= qrMul(c, f); });
+  });
+  return r;
+}
+function qrUtf8(s) {
+  var out = [], t = unescape(encodeURIComponent(s));
+  for (var i = 0; i < t.length; i++) out.push(t.charCodeAt(i));
+  return out;
+}
+
+function qrMatrix(text, forceMask) {
+  var bytes = qrUtf8(text), v = 1;
+  while (v <= 10 && bytes.length + (v < 10 ? 2 : 3) > qrDataCodewords(v)) v++;
+  if (v > 10) throw new Error('Link too long for the QR code');
+  var cap = qrDataCodewords(v), bits = [];
+  var put = function (val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  put(4, 4); put(bytes.length, v < 10 ? 8 : 16);
+  bytes.forEach(function (b) { put(b, 8); });
+  put(0, Math.min(4, cap * 8 - bits.length));
+  put(0, (8 - bits.length % 8) % 8);
+  var data = [];
+  for (var i = 0; i < bits.length; i += 8) { var b = 0; for (var k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; data.push(b); }
+  for (var pad = 0xEC; data.length < cap; pad ^= 0xEC ^ 0x11) data.push(pad);
+  // error correction blocks, interleaved
+  var nb = QR_BLOCKS_M[v], ecl = QR_ECC_M[v], raw = Math.floor(qrRawModules(v) / 8);
+  var nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = qrDivisor(ecl), blocks = [], pos = 0;
+  for (i = 0; i < nb; i++) {
+    var d = data.slice(pos, pos + shortLen - ecl + (i < nShort ? 0 : 1));
+    pos += d.length;
+    var ec = qrRemainder(d, div);
+    if (i < nShort) d.push(0);
+    blocks.push(d.concat(ec));
+  }
+  var cw = [];
+  for (i = 0; i < blocks[0].length; i++) blocks.forEach(function (bl, j) { if (i !== shortLen - ecl || j >= nShort) cw.push(bl[i]); });
+  // the grid
+  var size = v * 4 + 17, mod = [], fn = [], x, y;
+  for (y = 0; y < size; y++) { mod.push([]); fn.push([]); for (x = 0; x < size; x++) { mod[y].push(false); fn[y].push(false); } }
+  var set = function (x, y, dark) { mod[y][x] = dark; fn[y][x] = true; };
+  for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  [[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (c) {
+    for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+      var xx = c[0] + dx, yy = c[1] + dy, dist = Math.max(Math.abs(dx), Math.abs(dy));
+      if (xx >= 0 && xx < size && yy >= 0 && yy < size) set(xx, yy, dist !== 2 && dist !== 4);
+    }
+  });
+  var al = qrAlign(v), last = al.length - 1;
+  al.forEach(function (ax, ai) {
+    al.forEach(function (ay, aj) {
+      if ((ai === 0 && aj === 0) || (ai === 0 && aj === last) || (ai === last && aj === 0)) return;
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    });
+  });
+  var format = function (mask) {
+    var dat = mask, rem = dat; // level M has format bits 00
+    for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    var f = ((dat << 10) | rem) ^ 0x5412, g = function (i) { return ((f >>> i) & 1) === 1; };
+    for (i = 0; i <= 5; i++) set(8, i, g(i));
+    set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8));
+    for (i = 9; i < 15; i++) set(14 - i, 8, g(i));
+    for (i = 0; i < 8; i++) set(size - 1 - i, 8, g(i));
+    for (i = 8; i < 15; i++) set(8, size - 15 + i, g(i));
+    set(8, size - 8, true);
+  };
+  format(0);
+  if (v >= 7) {
+    var rem = v;
+    for (i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+    var vb = (v << 12) | rem;
+    for (i = 0; i < 18; i++) { var bit = ((vb >>> i) & 1) === 1, a = size - 11 + i % 3, bb = Math.floor(i / 3); set(a, bb, bit); set(bb, a, bit); }
+  }
+  // data, in two-column zigzags from the bottom right
+  var bi = 0;
+  for (var right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (var vert = 0; vert < size; vert++) for (var j = 0; j < 2; j++) {
+      x = right - j;
+      y = ((right + 1) & 2) === 0 ? size - 1 - vert : vert;
+      if (!fn[y][x] && bi < cw.length * 8) { mod[y][x] = ((cw[bi >>> 3] >>> (7 - (bi & 7))) & 1) === 1; bi++; }
+    }
+  }
+  var maskFn = [
+    function (x, y) { return (x + y) % 2 === 0; }, function (x, y) { return y % 2 === 0; },
+    function (x) { return x % 3 === 0; }, function (x, y) { return (x + y) % 3 === 0; },
+    function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; }, function (x, y) { return x * y % 2 + x * y % 3 === 0; },
+    function (x, y) { return (x * y % 2 + x * y % 3) % 2 === 0; }, function (x, y) { return ((x + y) % 2 + x * y % 3) % 2 === 0; }
+  ];
+  var applyMask = function (m) { for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) if (!fn[y][x] && maskFn[m](x, y)) mod[y][x] = !mod[y][x]; };
+  var penalty = function () {
+    var p = 0, x, y, run, dark = 0, line, s;
+    for (var pass = 0; pass < 2; pass++) for (y = 0; y < size; y++) {
+      run = 1; line = '';
+      for (x = 0; x < size; x++) {
+        var c = pass ? mod[x][y] : mod[y][x];
+        line += c ? '1' : '0';
+        if (x > 0 && c === (pass ? mod[x - 1][y] : mod[y][x - 1])) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1;
+      }
+      s = line.split('10111010000').length - 1 + line.split('00001011101').length - 1;
+      p += 40 * s;
+    }
+    for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) {
+      var q = mod[y][x];
+      if (q === mod[y][x + 1] && q === mod[y + 1][x] && q === mod[y + 1][x + 1]) p += 3;
+    }
+    for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (mod[y][x]) dark++;
+    p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    return p;
+  };
+  var best = 0, bestP = Infinity;
+  for (var m = 0; m < 8; m++) {
+    applyMask(m); format(m);
+    var pm = penalty();
+    if (pm < bestP) { bestP = pm; best = m; }
+    applyMask(m);
+  }
+  if (typeof forceMask === 'number') best = forceMask;
+  applyMask(best); format(best);
+  return { size: size, version: v, mask: best, rows: mod };
+}
+
+function qrSvg(text, px) {
+  var q = qrMatrix(text), b = 4, n = q.size + b * 2, d = '';
+  for (var y = 0; y < q.size; y++) for (var x = 0; x < q.size; x++) if (q.rows[y][x]) d += 'M' + (x + b) + ' ' + (y + b) + 'h1v1h-1z';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" width="' + px + '" height="' + px + '" shape-rendering="crispEdges" role="img">' +
+    '<rect width="' + n + '" height="' + n + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+}
+/* ---------------- Check-in, QR poster, Ask the PTA, Help run the PTA ---------------- */
+var CK = { code: START.c || '', info: null, loading: false, email: loadEmail(), done: null, err: '', extra: '' };
+var AF = { done: false };
+var RF = { done: false };
+
+function loadEmail() { try { return localStorage.getItem('ptaEmail') || ''; } catch (e) { return ''; } }
+function saveEmail(v) { try { localStorage.setItem('ptaEmail', v); } catch (e) {} }
+function nf(n) { return LANG === 'nl' ? String(n).replace('.', ',') : String(n); }
+function both(s) { return esc(s) + (NL[s] ? '<span class="nl" lang="nl">' + esc(NL[s]) + '</span>' : ''); }
+function ckErr(code) {
+  return { code: t('This check-in link does not work. Scan the QR code on the poster again.'), closed: t('Check-in for this event has closed. Thank you for helping!'),
+    event: t('This event was not found.'), busy: t('Too many tries. Wait 10 minutes and try again.'), email: t('Enter a valid email, like sara@example.com'),
+    notfound: t('We could not find a sign-up with this email for this event. Use the email you signed up with.') }[code] || t('Something went wrong. Please try again.');
+}
+
+function vCheckin() {
+  var h = '<div class="narrow">';
+  if (!CK.code || !R.id) return h + '<h1>' + esc(t('Check in')) + '</h1><div class="empty"><p>' + esc(t('Scan the QR code on the poster at the event to check in.')) + '</p></div></div>';
+  if (!CK.info) { if (!CK.loading) setTimeout(fetchCheckin, 0); return h + '<p class="loading">' + esc(t('Loading...')) + '</p></div>'; }
+  var i = CK.info;
+  if (!i.ok) return h + '<h1>' + esc(t('Check in')) + '</h1><div class="empty"><p>' + esc(ckErr(i.error)) + '</p></div></div>';
+  h += '<h1>' + esc(t('Check in')) + '</h1><p class="lead">' + esc(c(i.name)) + ', ' + esc(dd(i).long) + '</p>';
+  if (CK.done) {
+    var r = CK.done;
+    h += '<div class="done" role="status"><h2>' + esc(r.already ? t('You are already checked in') : t('Thank you')) + (r.firstName ? ', ' + esc(r.firstName) : '') + '</h2><p>' +
+      esc(t('Checked in for: {v}.', { v: r.tasks.map(c).join(', ') })) + ' ' + esc(t('Your hours are added tomorrow morning and you get a thank-you email.')) + '</p></div>';
+    if (r.photos) h += '<p>' + esc(t('Taking photos today? Add them later with your family photo code.')) + '</p><div class="btns"><button class="btn inline" type="button" data-photos="' + attr(i.id) + '">' + esc(t('Add photos')) + '</button></div>';
+    return h + '</div>';
+  }
+  if (i.early) return h + '<div class="empty"><p>' + esc(t('Check-in opens on the day of the event.')) + '</p></div></div>';
+  h += '<p>' + esc(t('Helping today? Check in so your hours count for your family.')) + '</p>';
+  h += '<div class="field"><label for="ckm">' + esc(t('The email you signed up with')) + '</label><input id="ckm" type="email" autocomplete="email" inputmode="email" placeholder="sara@example.com" value="' + attr(CK.email) + '"><p class="err" id="eck" role="alert">' + esc(CK.err) + '</p></div>';
+  if (CK.extra) h += '<p>' + esc(t('Helped without signing up? Tell us here so your hours count:')) + ' <a class="link" href="' + attr(CK.extra) + '">' + esc(t('Log your help')) + '</a></p>';
+  h += '<div class="btns"><button class="btn primary" type="button" id="ckgo" data-act="ckgo">' + esc(t('Check me in')) + '</button></div>';
+  return h + '</div>';
+}
+
+function fetchCheckin() {
+  if (CK.loading) return;
+  CK.loading = true;
+  server('checkinInfo', { eventId: R.id, code: CK.code }, function (d) { CK.loading = false; CK.info = d || { ok: false }; render(); },
+    function () { CK.loading = false; CK.info = { ok: false, error: 'net' }; render(); });
+}
+
+function doCheckin() {
+  var el = document.getElementById('ckm'), btn = document.getElementById('ckgo');
+  var v = el ? el.value.trim() : '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { document.getElementById('eck').textContent = ckErr('email'); el.focus(); return; }
+  CK.email = v; btn.disabled = true; btn.textContent = t('Checking you in...');
+  server('checkin', { eventId: R.id, code: CK.code, email: v }, function (r) {
+    if (r && r.ok) { saveEmail(v); CK.done = r; CK.err = ''; render(); window.scrollTo(0, 0); return; }
+    if (r && (r.error === 'code' || r.error === 'closed' || r.error === 'event')) { CK.info = { ok: false, error: r.error }; render(); return; }
+    CK.err = ckErr(r && r.error); CK.extra = (r && r.extraHelp) || ''; render();
+    var e2 = document.getElementById('ckm'); if (e2) e2.focus();
+  }, function () { btn.disabled = false; btn.textContent = t('Check me in'); document.getElementById('eck').textContent = t('The connection dropped. Please try again.'); });
+}
+
+function vPoster() {
+  var e = byId(R.id);
+  if (!e || !CK.code) return '<div class="narrow"><h1>' + esc(t('QR poster')) + '</h1><div class="empty"><p>' + esc(t('This poster link is not complete. Use the link from the event lead email.')) + '</p></div></div>';
+  var base = (API ? location.origin + location.pathname : D.site) || (location.origin + location.pathname), sep = base.indexOf('?') > -1 ? '&' : '?';
+  var ck = base + sep + 'page=checkin&id=' + encodeURIComponent(e.id) + '&c=' + CK.code;
+  var ph = base + sep + 'page=photos&id=' + encodeURIComponent(e.id);
+  var d = dd(e);
+  var h = '<div class="btns noprint" style="margin-top:0"><button class="btn primary inline" type="button" data-act="print">' + esc(t('Print the poster')) + '</button></div>' +
+    '<p class="muted noprint">' + esc(t('Put it where helpers arrive. A4, colour or black and white.')) + '</p>';
+  h += '<div class="poster-print"><div class="pp-head"><span class="pp-date">' + esc(d.day + ' ' + d.mon) + '</span><h1>' + esc(e.name) + '</h1></div><div class="pp-grid">' +
+    '<div class="pp-card ck"><h2>' + both('Helping today?') + '</h2><p>' + both('Scan to check in. Your helper hours count automatically.') + '</p>' + qrSvg(ck, 250) +
+    '<p class="pp-code">' + esc(CK.code) + '</p></div>' +
+    (D.photos ? '<div class="pp-card pf"><h2>' + both('Took photos?') + '</h2><p>' + both('Scan to share them with IPS families. The committee checks every photo first.') + '</p>' + qrSvg(ph, 250) + '</div>' : '') +
+    '</div><p class="pp-foot">IPS PTA</p></div>';
+  return h;
+}
+
+function vAsk() {
+  var h = '<div class="narrow"><h1>' + esc(t('Ask the PTA')) + '</h1>';
+  if (AF.done) return h + '<div class="done" role="status"><h2>' + esc(t('Thank you, we got your question')) + '</h2><p>' + esc(t('A committee member answers by email, usually within a week.')) + '</p></div>' +
+    '<div class="btns"><button class="btn inline" type="button" data-act="askagain">' + esc(t('Ask something else')) + '</button></div></div>';
+  h += '<p class="lead">' + esc(t('A question about events, helping out or money? Ask the committee here instead of in a busy WhatsApp group. We answer by email, usually within a week.')) + '</p>';
+  h += '<div class="field"><label for="anm">' + esc(t('Your name')) + '</label><input id="anm" autocomplete="name"><p class="err" id="eanm" role="alert"></p></div>';
+  h += '<div class="field"><label for="aem">' + esc(t('Email')) + '</label><input id="aem" type="email" autocomplete="email" inputmode="email" value="' + attr(CK.email || S.email || '') + '"><p class="err" id="eaem" role="alert"></p></div>';
+  h += '<div class="field"><label for="atp">' + esc(t('Topic')) + '</label><select id="atp">' + ['Events', 'Helping out', 'Money', 'Something else'].map(function (x) { return '<option value="' + attr(x) + '">' + esc(t(x)) + '</option>'; }).join('') + '</select></div>';
+  h += '<div class="field"><label for="aq">' + esc(t('Your question')) + '</label><textarea id="aq" maxlength="3000"></textarea><p class="err" id="eaq" role="alert"></p></div>';
+  h += '<div class="hp" aria-hidden="true"><label for="aws">' + esc(t('Leave this empty')) + '</label><input id="aws" tabindex="-1" autocomplete="off"></div>';
+  h += '<p class="err" id="ea" role="alert"></p><div class="btns"><button class="btn primary" type="button" id="asend" data-act="asksend">' + esc(t('Send my question')) + '</button></div>';
+  return h + '</div>';
+}
+
+var ROLES = [
+  ['Chair', 'Leads committee meetings and is the main contact with the school.'],
+  ['Secretary', 'Agendas, meeting notes and a tidy shared Drive.'],
+  ['Treasurer', 'Bank account, claims and the budget.'],
+  ['Event planning lead', 'Plans the year of events with the school and finds event leads.'],
+  ['Volunteer coordinator', 'Volunteer calls, sign-ups and thanking helpers.'],
+  ['Communications lead', 'Website text, WhatsApp announcements, posters and photos.'],
+  ['Event lead for one event', 'Runs one event, with help from the committee.'],
+  ['Class rep', 'Passes PTA news to your class group and brings questions back.']
+];
+var ROLE_HOW = ['Try a role for one event', 'Join the committee next school year', 'Not sure yet, tell me more'];
+
+function vRoles() {
+  var h = '<div class="narrow"><h1>' + esc(t('Help run the PTA')) + '</h1>';
+  if (RF.done) return h + '<div class="done" role="status"><h2>' + esc(t('Thank you!')) + '</h2><p>' + esc(t('A committee member contacts you within a week to talk about it.')) + '</p></div></div>';
+  h += '<p class="lead">' + esc(t('The PTA is run by parents like you, and every year some roles open up. The easiest way to find out if a role suits you is to try it for one event, next to the person doing it now.')) + '</p>';
+  h += '<h2>' + esc(t('Which roles interest you?')) + '</h2>';
+  ROLES.forEach(function (r, i) {
+    h += '<label class="check" for="rl' + i + '"><input type="checkbox" id="rl' + i + '" value="' + attr(r[0]) + '"><span><b>' + esc(t(r[0])) + '</b><span class="desc">' + esc(t(r[1])) + '</span></span></label>';
+  });
+  h += '<h2>' + esc(t('How would you like to start?')) + '</h2>';
+  ROLE_HOW.forEach(function (x, i) {
+    h += '<label class="radio" for="rh' + i + '"><input type="radio" name="rh" id="rh' + i + '" value="' + attr(x) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(t(x)) + '</span></label>';
+  });
+  h += '<div class="field"><label for="rnm">' + esc(t('Your name')) + '</label><input id="rnm" autocomplete="name"><p class="err" id="ernm" role="alert"></p></div>';
+  h += '<div class="field"><label for="rem">' + esc(t('Email')) + '</label><input id="rem" type="email" autocomplete="email" inputmode="email" value="' + attr(CK.email || S.email || '') + '"><p class="err" id="erem" role="alert"></p></div>';
+  h += '<div class="field"><label for="rnt">' + esc(t('Anything we should know?')) + ' <span class="hint">' + esc(t('(optional)')) + '</span></label><textarea id="rnt" maxlength="1000"></textarea></div>';
+  h += '<div class="hp" aria-hidden="true"><label for="rws">' + esc(t('Leave this empty')) + '</label><input id="rws" tabindex="-1" autocomplete="off"></div>';
+  h += '<p class="err" id="er" role="alert"></p><div class="btns"><button class="btn primary" type="button" id="rsend" data-act="rolesend">' + esc(t('Send')) + '</button></div>';
+  return h + '</div>';
+}
+
+function formSend(fn, data, btnId, map, generalId, label, done) {
+  var btn = document.getElementById(btnId);
+  btn.disabled = true; btn.textContent = t('Sending...');
+  server(fn, data, function (r) {
+    if (r && r.ok) { done(); return; }
+    btn.disabled = false; btn.textContent = label;
+    var target = (r && map[r.field]) || generalId;
+    document.getElementById(target).textContent = te(r && r.error) || t('Something went wrong. Please try again.');
+  }, function () { btn.disabled = false; btn.textContent = label; document.getElementById(generalId).textContent = t('The connection dropped. Please try again.'); });
+}
+
+function sendAsk() {
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var ok = true, set = function (id, msg) { document.getElementById(id).textContent = msg; ok = false; };
+  ['eanm', 'eaem', 'eaq', 'ea'].forEach(function (id) { document.getElementById(id).textContent = ''; });
+  if (v('anm').length < 2) set('eanm', t('Enter your name'));
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v('aem'))) set('eaem', t('Enter a valid email, like sara@example.com'));
+  if (v('aq').length < 5) set('eaq', t('Type your question'));
+  if (!ok) return;
+  formSend('askPta', { name: v('anm'), email: v('aem'), topic: v('atp'), question: v('aq'), website: v('aws') }, 'asend', { name: 'eanm', email: 'eaem', question: 'eaq' }, 'ea', t('Send my question'),
+    function () { saveEmail(v('aem')); AF.done = true; render(); window.scrollTo(0, 0); });
+}
+
+function sendRole() {
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var ok = true, set = function (id, msg) { document.getElementById(id).textContent = msg; ok = false; };
+  ['ernm', 'erem', 'er'].forEach(function (id) { document.getElementById(id).textContent = ''; });
+  if (v('rnm').length < 2) set('ernm', t('Enter your name'));
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v('rem'))) set('erem', t('Enter a valid email, like sara@example.com'));
+  if (!ok) return;
+  var roles = Array.prototype.filter.call(document.querySelectorAll('[id^="rl"]:checked'), function () { return true; }).map(function (x) { return x.value; });
+  var how = document.querySelector('[name="rh"]:checked');
+  formSend('roleInterest', { name: v('rnm'), email: v('rem'), roles: roles, how: how ? how.value : '', note: v('rnt'), website: v('rws') }, 'rsend', { name: 'ernm', email: 'erem' }, 'er', t('Send'),
+    function () { saveEmail(v('rem')); RF.done = true; render(); window.scrollTo(0, 0); });
+}
+
 function startHelp(id) {
   S.pick = []; S.err = ''; S.result = null;
   if (id && openEv(id)) { S.ev = id; S.step = 2; } else { S.ev = null; S.step = 1; }
@@ -1364,6 +1799,11 @@ document.addEventListener('click', function (ev) {
     try { navigator.clipboard.writeText(inp.value).then(done, old); } catch (e) { old(); }
   }
   if (a === 'phcode') { useCode(); return; }
+  if (a === 'ckgo') { doCheckin(); return; }
+  if (a === 'print') { try { window.print(); } catch (e) {} return; }
+  if (a === 'asksend') { sendAsk(); return; }
+  if (a === 'askagain') { AF.done = false; render(); return; }
+  if (a === 'rolesend') { sendRole(); return; }
   if (a === 'phmail') { mailCode(); return; }
   if (a === 'phup') { uploadPhotos(); return; }
   if (a === 'phforget') { saveCode(''); PH.data = null; PH.err = ''; PH.msg = ''; render(); return; }
