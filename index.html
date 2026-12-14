@@ -302,6 +302,43 @@ var CHEV = '<svg class="chev" width="14" height="22" viewBox="0 0 14 22" aria-hi
 var LANG = pickLang();
 
 var NL = {
+'Polls': 'Peilingen',
+'Polls are closed right now.': 'Peilingen zijn nu gesloten.',
+'Have your say. Each family votes once per poll, with its family photo code. The committee shares the results when a poll closes.': 'Laat je stem horen. Elk gezin stemt één keer per peiling, met de gezinscode. Het bestuur deelt de uitslag als een peiling sluit.',
+'There are no open polls right now. New polls appear here and in the PTA WhatsApp Community.': 'Er zijn nu geen open peilingen. Nieuwe peilingen verschijnen hier en in de PTA WhatsApp Community.',
+'Use this code': 'Gebruik deze code',
+'Voting closes on {v}': 'Stemmen kan tot en met {v}',
+'Your family voted: {v}. Thank you!': 'Jullie gezin stemde: {v}. Bedankt!',
+'Vote': 'Stem',
+'Use a different family code': 'Een andere gezinscode gebruiken',
+'Type your family photo code first.': 'Vul eerst je gezinscode in.',
+'Pick one of the answers.': 'Kies een van de antwoorden.',
+'This poll has closed.': 'Deze peiling is gesloten.',
+'Your family has already voted in this poll.': 'Jullie gezin heeft al gestemd in deze peiling.',
+'Use your family code to vote, not the committee code.': 'Stem met je gezinscode, niet met de bestuurscode.',
+'This code does not work. Check it and try again.': 'Deze code werkt niet. Controleer hem en probeer het opnieuw.',
+'Have your say: {n} open poll': 'Laat je stem horen: {n} open peiling',
+'Have your say: {n} open polls': 'Laat je stem horen: {n} open peilingen',
+'Each family votes once, with its family photo code': 'Elk gezin stemt één keer, met de gezinscode',
+'Buddy families': 'Buddygezinnen',
+'Buddy families are not open right now.': 'Buddygezinnen zijn nu gesloten.',
+'We email you when a new family joins who fits well with yours.': 'We mailen je zodra er een nieuw gezin komt dat goed bij jullie past.',
+'We are looking for a buddy family for you. You both get an email introducing you to each other, usually within one to two weeks.': 'We zoeken een buddygezin voor jullie. Jullie krijgen allebei een e-mail waarin we jullie aan elkaar voorstellen, meestal binnen een tot twee weken.',
+'New at IPS? We can introduce you to a family who has been here a while: someone to ask about school routines, Dutch traditions and life in Hilversum. Been here a while yourself? Then you can be that family for someone else.': 'Nieuw op IPS? We stellen je graag voor aan een gezin dat hier al een tijdje is: iemand die je kunt vragen over de schoolroutines, Nederlandse tradities en het leven in Hilversum. Ben je hier zelf al een tijdje? Dan kun je dat gezin voor een ander zijn.',
+'Which fits your family?': 'Wat past bij jullie gezin?',
+'We are new and would like a buddy family': 'We zijn nieuw en willen graag een buddygezin',
+'We have been at IPS a while and would like to be a buddy': 'We zitten al een tijdje op IPS en willen graag buddy zijn',
+'Which groups are your children in?': 'In welke groepen zitten je kinderen?',
+'We look for a family on the same campus, ideally with a child in the same group.': 'We zoeken een gezin op dezelfde locatie, het liefst met een kind in dezelfde groep.',
+'Group {n}': 'Groep {n}',
+'Languages your family speaks': 'Talen die jullie gezin spreekt',
+'For example: English, Hindi, Spanish': 'Bijvoorbeeld: Engels, Hindi, Spaans',
+'Anything that helps us find a good match?': 'Iets wat ons helpt een goede match te vinden?',
+'We share your name, email, campus, groups and languages only with your buddy family.': 'We delen je naam, e-mail, locatie, groepen en talen alleen met jullie buddygezin.',
+'Pick the groups your children are in': 'Kies de groepen van je kinderen',
+'Get a buddy family': 'Vraag een buddygezin',
+'A family who has been at IPS a while helps you through the first weeks. Experienced families can sign up to be a buddy too.': 'Een gezin dat al een tijdje op IPS zit, helpt jullie door de eerste weken. Ervaren gezinnen kunnen zich ook aanmelden als buddy.',
+'Ask for a buddy family': 'Vraag een buddygezin aan',
 'Loading...': 'Laden...',
 'The page could not load right now.': 'De pagina kon nu niet laden.',
 'Check your internet connection and try again.': 'Controleer je internetverbinding en probeer het opnieuw.',
@@ -661,7 +698,7 @@ function linkBtn(go, label) { return '<button class="link" style="background:non
 
 /* Talks to the script: through Google on the Google page, or with fetch (no Google cookies) on the PTA website. */
 var POST_FN = { signupPageSubmit: 'signup', photoList: 'photos', photoThumbs: 'thumbs', photoFull: 'full', photoUpload: 'upload', photoReview: 'review', photoCodeRequest: 'code',
-  checkinInfo: 'checkinInfo', checkin: 'checkin', askPta: 'ask', roleInterest: 'role' };
+  checkinInfo: 'checkinInfo', checkin: 'checkin', askPta: 'ask', roleInterest: 'role', pollVote: 'vote', pollVoted: 'voted', buddySignup: 'buddy' };
 function server(fn, arg, ok, fail) {
   if (!API) { google.script.run.withSuccessHandler(ok).withFailureHandler(fail)[fn](arg); return; }
   var get = fn === 'siteData';
@@ -676,7 +713,7 @@ function readQuery() {
   var o = {};
   try {
     var q = new URLSearchParams(location.search);
-    if (/^(home|events|event|help|news|about|new|thanks|photos|ask|roles|checkin|poster)$/.test(q.get('page') || '')) o.page = q.get('page');
+    if (/^(home|events|event|help|news|about|new|thanks|photos|ask|roles|checkin|poster|polls|buddy)$/.test(q.get('page') || '')) o.page = q.get('page');
     if (/^[A-Za-z0-9]{4}$/.test(q.get('c') || '')) o.c = q.get('c').toUpperCase();
     if (/^[a-z0-9-]{3,60}$/.test(q.get('id') || '')) o.id = q.get('id');
     if (/^[a-z0-9-]{3,60}$/.test(q.get('event') || '')) o.event = q.get('event');
@@ -730,15 +767,16 @@ function chrome() {
 function render() {
   if (!D) return;
   var fn = { home: vHome, events: vEvents, event: vEvent, help: vHelp, news: vNews, about: vAbout, 'new': vNew, thanks: vThanks, photos: vPhotos,
-    ask: vAsk, roles: vRoles, checkin: vCheckin, poster: vPoster }[R.page] || vHome;
+    ask: vAsk, roles: vRoles, checkin: vCheckin, poster: vPoster, polls: vPolls, buddy: vBuddy }[R.page] || vHome;
   view.innerHTML = fn();
   if (R.page === 'photos') afterPhotos();
+  if (R.page === 'polls') afterPolls();
   var cur = R.page === 'event' ? 'events' : R.page;
   Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
     if (b.closest('.tabs') || b.closest('.topnav')) { if (b.getAttribute('data-go') === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   });
   var titles = { home: 'IPS PTA', events: 'Events', help: 'Help out', news: 'News', about: 'About the PTA', 'new': 'New to IPS', thanks: 'Thank you', photos: 'Event photos',
-    ask: 'Ask the PTA', roles: 'Help run the PTA', checkin: 'Check in', poster: 'QR poster' };
+    ask: 'Ask the PTA', roles: 'Help run the PTA', checkin: 'Check in', poster: 'QR poster', polls: 'Polls', buddy: 'Buddy families' };
   var ti = R.page === 'event' && byId(R.id) ? c(byId(R.id).name) : t(titles[R.page] || 'IPS PTA');
   document.title = (ti && ti !== 'IPS PTA' ? ti + ': ' : '') + 'IPS PTA';
 }
@@ -836,6 +874,7 @@ function vHome() {
   h += '<h2>' + esc(t('Stay in the loop')) + '</h2><ul class="rows">' +
     '<li><button class="row plain" type="button" data-go="new"><span><span class="rt">' + esc(t('New to IPS? Start here')) + '</span><span class="rm">' + esc(t('How the PTA works and what the Dutch celebrations are about')) + '</span></span>' + CHEV + '</button></li>' +
     (D.links.community && D.links.register ? '<li><a class="row plain" href="' + attr(D.links.register) + '"><span><span class="rt">' + esc(t('Join the PTA WhatsApp Community')) + '</span><span class="rm">' + esc(t('Join the volunteer list and the invite link comes in your welcome email')) + '</span></span>' + CHEV + '</a></li>' : '') +
+    (D.polls && D.polls.length ? '<li><button class="row plain" type="button" data-go="polls"><span><span class="rt">' + esc(pl(D.polls.length, 'Have your say: {n} open poll', 'Have your say: {n} open polls')) + '</span><span class="rm">' + esc(t('Each family votes once, with its family photo code')) + '</span></span>' + CHEV + '</button></li>' : '') +
     (D.feed ? '<li><button class="row plain" type="button" data-go="events" data-to="cal"><span><span class="rt">' + esc(t('Add all events to your calendar')) + '</span><span class="rm">' + esc(t('One tap, and new events appear by themselves')) + '</span></span>' + CHEV + '</button></li>' : '') +
     '</ul>';
   h += '</div></div>';
@@ -1152,6 +1191,7 @@ function vNew() {
       return '<li>' + (name ? '<h3>' + esc(m ? m[1] : name) + '</h3>' + (m ? '<span class="when">' + esc(m[2]) + '</span>' : '') : '') + '<p>' + esc(text) + '</p></li>';
     }).join('') + '</ul>';
   }
+  if (D.buddies) h += '<h2>' + esc(t('Get a buddy family')) + '</h2><p>' + esc(t('A family who has been at IPS a while helps you through the first weeks. Experienced families can sign up to be a buddy too.')) + '</p><div class="btns"><button class="btn inline" type="button" data-go="buddy">' + esc(t('Ask for a buddy family')) + '</button></div>';
   h += '<h2>' + esc(t('Stay in the loop')) + '</h2>';
   if (D.links.register) h += '<p>' + esc(t('Join the volunteer list once a year. We then email you when help is needed, and your hours count for your family.')) +
     (D.links.community ? ' ' + esc(t('Your welcome email also has the invite link to the PTA WhatsApp Community.')) : '') + '</p><div class="btns"><a class="btn inline" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a></div>';
@@ -1167,6 +1207,8 @@ function foot() {
     '<div class="foot-links"><button type="button" data-go="events">' + esc(t('Events')) + '</button><button type="button" data-go="help">' + esc(t('Help out')) + '</button><button type="button" data-go="news">' + esc(t('News')) + '</button>' +
     '<button type="button" data-go="new">' + esc(t('New to IPS')) + '</button><button type="button" data-go="about">' + esc(t('About the PTA')) + '</button>' +
     (D.photos ? '<button type="button" data-go="photos">' + esc(t('Event photos')) + '</button>' : '') +
+    (D.polls && D.polls.length ? '<button type="button" data-go="polls">' + esc(t('Polls')) + '</button>' : '') +
+    (D.buddies ? '<button type="button" data-go="buddy">' + esc(t('Buddy families')) + '</button>' : '') +
     '<button type="button" data-go="ask">' + esc(t('Ask the PTA')) + '</button><button type="button" data-go="roles">' + esc(t('Help run the PTA')) + '</button>' +
     (D.sponsors.length ? '<button type="button" data-go="thanks">' + esc(t('Our sponsors')) + '</button>' : '') +
     (D.links.staff ? '<a class="link" style="font-size:15px;padding:4px 0" href="' + attr(D.links.staff) + '">' + esc(t('For teachers')) + '</a>' : '') + '</div></div>';
@@ -1724,6 +1766,125 @@ function sendRole() {
     function () { saveEmail(v('rem')); RF.done = true; render(); window.scrollTo(0, 0); });
 }
 
+/* ---------------- Polls ---------------- */
+var PV = { voted: {}, loaded: false, loading: false, err: '', msg: {}, busy: '' };
+
+function pollClose(p) { return p.closesKey ? (LANG === 'nl' ? nlDate(p.closesKey).long : p.closes) : ''; }
+
+function vPolls() {
+  var h = '<div class="narrow"><h1>' + esc(t('Polls')) + '</h1>';
+  if (!D.polls) return h + '<div class="empty"><p>' + esc(t('Polls are closed right now.')) + '</p></div></div>';
+  h += '<p class="lead">' + esc(t('Have your say. Each family votes once per poll, with its family photo code. The committee shares the results when a poll closes.')) + '</p>';
+  if (!D.polls.length) return h + '<div class="empty"><p>' + esc(t('There are no open polls right now. New polls appear here and in the PTA WhatsApp Community.')) + '</p></div></div>';
+  if (!PH.code) {
+    h += '<div class="field"><label for="vc">' + esc(t('Family photo code')) + '</label><input id="vc" class="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH"><p class="err" id="evc" role="alert">' + esc(PV.err) + '</p></div>';
+    h += '<div class="btns"><button class="btn primary inline" type="button" data-act="pollcode">' + esc(t('Use this code')) + '</button></div>';
+    h += '<details><summary>' + esc(t('No code?')) + '</summary><p>' + esc(t('Every family on the PTA volunteer list has one. Type the email you joined with and we send you the code.')) + '</p>' +
+      '<div class="field"><label for="pe">' + esc(t('Email')) + '</label><input id="pe" type="email" autocomplete="email" inputmode="email" placeholder="sara@example.com"></div>' +
+      '<div class="btns"><button class="btn inline" type="button" data-act="phmail">' + esc(t('Email me the code')) + '</button></div><p class="muted" id="pmsg" role="status"></p>' +
+      (D.links.register ? '<p>' + esc(t('Not on the volunteer list yet?')) + ' <a class="link" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a></p>' : '') + '</details>';
+  } else if (PV.err) {
+    h += '<p class="err" role="alert">' + esc(PV.err) + '</p>';
+  }
+  D.polls.forEach(function (p) {
+    var mine = PV.voted[p.id];
+    h += '<div class="poll" style="border-top:3px solid #000;padding:4px 0 8px;margin:30px 0 0">';
+    h += '<h2 style="margin-top:0">' + esc(c(p.question)) + '</h2>';
+    if (pollClose(p)) h += '<p class="muted">' + esc(t('Voting closes on {v}', { v: pollClose(p) })) + '</p>';
+    if (mine) {
+      h += '<div class="done" role="status"><p>' + esc(t('Your family voted: {v}. Thank you!', { v: c(mine) })) + '</p></div>';
+    } else {
+      p.options.forEach(function (o, i) {
+        h += '<label class="radio" for="po' + attr(p.id) + '-' + i + '"><input type="radio" name="po' + attr(p.id) + '" id="po' + attr(p.id) + '-' + i + '" value="' + attr(o) + '"><span>' + esc(c(o)) + '</span></label>';
+      });
+      h += '<p class="err" id="ep' + attr(p.id) + '" role="alert">' + esc(PV.msg[p.id] || '') + '</p>';
+      h += '<div class="btns"><button class="btn primary inline" type="button" data-act="vote" data-poll="' + attr(p.id) + '"' + (PV.busy === p.id ? ' disabled' : '') + '>' + esc(t(PV.busy === p.id ? 'Sending...' : 'Vote')) + '</button></div>';
+    }
+    h += '</div>';
+  });
+  if (PH.code) h += '<p style="margin-top:30px"><button class="link" style="background:none;border:0;padding:0;cursor:pointer;font-size:15px" type="button" data-act="pollforget">' + esc(t('Use a different family code')) + '</button></p>';
+  return h + '</div>';
+}
+
+function afterPolls() {
+  var el = document.getElementById('vc');
+  if (el) el.addEventListener('keydown', function (e) { if (e.key === 'Enter') usePollCode(); });
+  if (!PH.code || PV.loaded || PV.loading || !D.polls || !D.polls.length) return;
+  PV.loading = true;
+  server('pollVoted', { code: PH.code }, function (r) {
+    PV.loading = false; PV.loaded = true;
+    if (r && r.ok) { PV.voted = r.voted || {}; PV.err = ''; }
+    else if (r && r.field === 'code') { saveCode(''); PV.err = te(r.error); }
+    if (R.page === 'polls') { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  }, function () { PV.loading = false; });
+}
+
+function usePollCode() {
+  var el = document.getElementById('vc');
+  var v = el ? el.value.toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
+  if (v.length < 6) { PV.err = t('Type the code from your email, for example ABCD-EFGH.'); render(); var p = document.getElementById('vc'); if (p) p.focus(); return; }
+  saveCode(v); PV.err = ''; PV.loaded = false; PV.voted = {}; render();
+}
+
+function castVote(id) {
+  if (PV.busy) return;
+  var pick = document.querySelector('[name="po' + id.replace(/"/g, '') + '"]:checked');
+  PV.msg[id] = '';
+  if (!PH.code) { PV.err = t('Type your family photo code first.'); render(); var p = document.getElementById('vc'); if (p) { p.focus(); p.scrollIntoView({ block: 'center' }); } return; }
+  if (!pick) { var e = document.getElementById('ep' + id); if (e) e.textContent = t('Pick one of the answers.'); return; }
+  PV.busy = id; var y = window.scrollY; render(); window.scrollTo(0, y);
+  server('pollVote', { code: PH.code, pollId: id, choice: pick.value }, function (r) {
+    PV.busy = '';
+    if (r && r.ok) PV.voted[id] = pick.value;
+    else if (r && r.already) PV.voted[id] = r.choice || pick.value;
+    else if (r && r.field === 'code') { saveCode(''); PV.err = te(r.error); PV.loaded = false; }
+    else PV.msg[id] = te(r && r.error) || t('Something went wrong. Please try again.');
+    var y2 = window.scrollY; render(); window.scrollTo(0, y2);
+  }, function () { PV.busy = ''; PV.msg[id] = t('The connection dropped. Please try again.'); var y3 = window.scrollY; render(); window.scrollTo(0, y3); });
+}
+
+/* ---------------- Buddy families ---------------- */
+var BF = { done: '', role: '' };
+
+function vBuddy() {
+  var h = '<div class="narrow"><h1>' + esc(t('Buddy families')) + '</h1>';
+  if (!D.buddies) return h + '<div class="empty"><p>' + esc(t('Buddy families are not open right now.')) + '</p></div></div>';
+  if (BF.done) return h + '<div class="done" role="status"><h2>' + esc(t('Thank you!')) + '</h2><p>' + esc(t(BF.done === 'buddy' ?
+    'We email you when a new family joins who fits well with yours.' :
+    'We are looking for a buddy family for you. You both get an email introducing you to each other, usually within one to two weeks.')) + '</p></div></div>';
+  var role = BF.role || (R.id === 'volunteer' ? 'buddy' : 'new');
+  h += '<p class="lead">' + esc(t('New at IPS? We can introduce you to a family who has been here a while: someone to ask about school routines, Dutch traditions and life in Hilversum. Been here a while yourself? Then you can be that family for someone else.')) + '</p>';
+  h += '<h2>' + esc(t('Which fits your family?')) + '</h2>';
+  [['new', 'We are new and would like a buddy family'], ['buddy', 'We have been at IPS a while and would like to be a buddy']].forEach(function (x, i) {
+    h += '<label class="radio" for="br' + i + '"><input type="radio" name="br" id="br' + i + '" value="' + x[0] + '"' + (role === x[0] ? ' checked' : '') + '><span>' + esc(t(x[1])) + '</span></label>';
+  });
+  h += '<h2>' + esc(t('Which groups are your children in?')) + '</h2><p class="muted">' + esc(t('We look for a family on the same campus, ideally with a child in the same group.')) + '</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));column-gap:12px">';
+  for (var g = 1; g <= 8; g++) h += '<label class="check" for="bg' + g + '"><input type="checkbox" id="bg' + g + '" value="Group ' + g + '"><span>' + esc(t('Group {n}', { n: g })) + '</span></label>';
+  h += '</div><p class="err" id="ebg" role="alert"></p>';
+  h += '<div class="field"><label for="bln">' + esc(t('Languages your family speaks')) + ' <span class="hint">' + esc(t('(optional)')) + '</span></label><input id="bln" placeholder="' + attr(t('For example: English, Hindi, Spanish')) + '"></div>';
+  h += '<div class="field"><label for="bnm">' + esc(t('Your name')) + '</label><input id="bnm" autocomplete="name"><p class="err" id="ebnm" role="alert"></p></div>';
+  h += '<div class="field"><label for="bem">' + esc(t('Email')) + '</label><input id="bem" type="email" autocomplete="email" inputmode="email" value="' + attr(CK.email || S.email || '') + '"><p class="err" id="ebem" role="alert"></p></div>';
+  h += '<div class="field"><label for="bnt">' + esc(t('Anything that helps us find a good match?')) + ' <span class="hint">' + esc(t('(optional)')) + '</span></label><textarea id="bnt" maxlength="1000"></textarea></div>';
+  h += '<div class="hp" aria-hidden="true"><label for="bws">' + esc(t('Leave this empty')) + '</label><input id="bws" tabindex="-1" autocomplete="off"></div>';
+  h += '<p class="muted">' + esc(t('We share your name, email, campus, groups and languages only with your buddy family.')) + '</p>';
+  h += '<p class="err" id="eb" role="alert"></p><div class="btns"><button class="btn primary" type="button" id="bsend" data-act="buddysend">' + esc(t('Send')) + '</button></div>';
+  return h + '</div>';
+}
+
+function sendBuddy() {
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var ok = true, set = function (id, msg) { document.getElementById(id).textContent = msg; ok = false; };
+  ['ebnm', 'ebem', 'ebg', 'eb'].forEach(function (id) { document.getElementById(id).textContent = ''; });
+  var role = (document.querySelector('[name="br"]:checked') || {}).value || 'new';
+  var groups = Array.prototype.map.call(document.querySelectorAll('[id^="bg"]:checked'), function (x) { return x.value; });
+  if (!groups.length) set('ebg', t('Pick the groups your children are in'));
+  if (v('bnm').length < 2) set('ebnm', t('Enter your name'));
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v('bem'))) set('ebem', t('Enter a valid email, like sara@example.com'));
+  if (!ok) return;
+  formSend('buddySignup', { role: role, groups: groups, languages: v('bln'), name: v('bnm'), email: v('bem'), note: v('bnt'), website: v('bws') }, 'bsend', { name: 'ebnm', email: 'ebem', groups: 'ebg' }, 'eb', t('Send'),
+    function () { saveEmail(v('bem')); BF.done = role; render(); window.scrollTo(0, 0); });
+}
+
 function startHelp(id) {
   S.pick = []; S.err = ''; S.result = null;
   if (id && openEv(id)) { S.ev = id; S.step = 2; } else { S.ev = null; S.step = 1; }
@@ -1804,6 +1965,10 @@ document.addEventListener('click', function (ev) {
   if (a === 'asksend') { sendAsk(); return; }
   if (a === 'askagain') { AF.done = false; render(); return; }
   if (a === 'rolesend') { sendRole(); return; }
+  if (a === 'pollcode') { usePollCode(); return; }
+  if (a === 'vote') { castVote(b.getAttribute('data-poll') || ''); return; }
+  if (a === 'pollforget') { saveCode(''); PV.loaded = false; PV.voted = {}; PV.err = ''; render(); return; }
+  if (a === 'buddysend') { sendBuddy(); return; }
   if (a === 'phmail') { mailCode(); return; }
   if (a === 'phup') { uploadPhotos(); return; }
   if (a === 'phforget') { saveCode(''); PH.data = null; PH.err = ''; PH.msg = ''; render(); return; }
