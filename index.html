@@ -78,6 +78,7 @@ p{margin:0 0 12px}
 .qtile:hover{background:var(--stone)}.qtile:hover .rt{text-decoration:underline;text-underline-offset:3px}
 .qtile .rt{font-size:17px}.qtile .rm{font-size:14px;margin-top:0}
 .qtile.b{border-top-color:var(--blue)}.qtile.r{border-top-color:var(--red)}.qtile.y{border-top-color:var(--yellow)}
+.d-only{display:none}
 .duo{display:grid;gap:12px;margin-top:28px}
 .duo .note{background:var(--stone);padding:16px 18px}.duo h3{margin:0 0 4px}.duo p{margin:0 0 8px;font-size:16px}
 .duo button.link{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer}
@@ -253,6 +254,7 @@ input[type=file]{min-height:0;padding:14px;border-style:dashed;font-size:16px}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .qtile{padding:16px 18px 18px;min-height:120px}.qtile .rt{font-size:19px}.qtile .rm{font-size:15px}
   .duo{grid-template-columns:1fr 1fr}
+  .d-only{display:block}.m-only{display:none}
   .home-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
   .home-grid h2:first-child{margin-top:14px}
   .poster{grid-template-columns:150px 1fr 56px}
@@ -897,12 +899,9 @@ function vHome() {
   } else {
     h += '<div class="empty"><p>' + esc(t('No events are planned yet. New events appear here first.')) + '</p></div>';
   }
-  h += '</div><div>';
-  if (D.news.length) {
-    h += '<h2>' + esc(t('Latest news')) + '</h2><ul class="rows">' + D.news.slice(0, 2).map(newsItem).join('') + '</ul>' +
-      '<div class="btns"><button class="btn inline" type="button" data-go="news">' + esc(t('All news')) + '</button></div>';
-  }
-  h += '</div></div>';
+  var news = D.news.length ? '<h2>' + esc(t('Latest news')) + '</h2><ul class="rows">' + D.news.slice(0, 2).map(newsItem).join('') + '</ul>' +
+    '<div class="btns"><button class="btn inline" type="button" data-go="news">' + esc(t('All news')) + '</button></div>' : '';
+  h += '</div><div class="d-only">' + news + '</div></div>';
   var open = up.filter(function (e) { return e.signupOpen; });
   var tiles = [['help', 'b', 'Help at an event', open.length ? pl(open.length, '{n} event needs helpers', '{n} events need helpers') : t('Get told when sign-ups open')]];
   if (D.polls && D.polls.length) tiles.push(['polls', 'r', 'Have your say', pl(D.polls.length, '{n} open poll, vote with your family code', '{n} open polls, vote with your family code')]);
@@ -916,6 +915,7 @@ function vHome() {
   var duo = '';
   if (D.feed) duo += '<div class="note"><h3>' + esc(t('Never miss an event')) + '</h3><p>' + esc(t('Add every PTA event to your calendar in one tap.')) + '</p><button class="link" type="button" data-go="events" data-to="cal">' + esc(t('Add to my calendar')) + '</button></div>';
   if (D.links.community && D.links.register) duo += '<div class="note"><h3>' + esc(t('Join the PTA WhatsApp Community')) + '</h3><p>' + esc(t('Join the volunteer list and the invite link comes by email.')) + '</p><a class="link" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a></div>';
+  if (news) h += '<div class="m-only">' + news + '</div>';
   if (duo) h += '<div class="duo">' + duo + '</div>';
   var s = D.stats;
   if (s.families > 0) h += '<div class="thanks"><p>' + esc(thanksLine(s)) + '</p></div>';
