@@ -73,6 +73,14 @@ p{margin:0 0 12px}
 .tile .mon{font-size:13px;font-weight:600}
 .tile.past{background:var(--stone)}
 .rt{display:block;font-weight:600;font-size:18px;color:#000;line-height:1.3}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;text-align:left;border:3px solid #000;border-top-width:10px;background:#fff;padding:12px 12px 14px;min-height:108px;cursor:pointer;color:inherit;font:inherit}
+.tile:hover{background:var(--stone)}.tile:hover .rt{text-decoration:underline;text-underline-offset:3px}
+.tile .rt{font-size:17px}.tile .rm{font-size:14px;margin-top:0}
+.tile.b{border-top-color:var(--blue)}.tile.r{border-top-color:var(--red)}.tile.y{border-top-color:var(--yellow)}
+.duo{display:grid;gap:12px;margin-top:28px}
+.duo .note{background:var(--stone);padding:16px 18px}.duo h3{margin:0 0 4px}.duo p{margin:0 0 8px;font-size:16px}
+.duo button.link{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer}
 .rm{display:block;color:var(--muted);font-size:15px;margin-top:2px}
 .chev{color:#000}
 .tag{display:inline-block;font-size:14px;font-weight:600;line-height:1.35;padding:3px 9px;background:var(--stone);color:#000;margin:8px 6px 0 0}
@@ -242,6 +250,9 @@ input[type=file]{min-height:0;padding:14px;border-style:dashed;font-size:16px}
   .wrap{padding:34px 24px 60px}
   h1{font-size:46px}
   h2{font-size:24px}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .tile{padding:16px 18px 18px;min-height:120px}.tile .rt{font-size:19px}.tile .rm{font-size:15px}
+  .duo{grid-template-columns:1fr 1fr}
   .home-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
   .home-grid h2:first-child{margin-top:14px}
   .poster{grid-template-columns:150px 1fr 56px}
@@ -271,8 +282,7 @@ input[type=file]{min-height:0;padding:14px;border-style:dashed;font-size:16px}
       <button type="button" data-go="home" data-l="Home">Home</button>
       <button type="button" data-go="events" data-l="Events">Events</button>
       <button type="button" data-go="help" data-l="Help out">Help out</button>
-      <button type="button" data-go="news" data-l="News">News</button>
-      <button type="button" data-go="new" data-l="New to IPS">New to IPS</button>
+      <button type="button" data-go="families" data-l="Families">Families</button>
       <button type="button" data-go="about" data-l="About">About</button>
     </nav>
     <button class="lang" id="lang" type="button" data-act="lang" lang="nl" aria-label="Bekijk in het Nederlands">NL</button>
@@ -286,7 +296,7 @@ input[type=file]{min-height:0;padding:14px;border-style:dashed;font-size:16px}
   <button class="tab" type="button" data-go="home"><span class="sq" aria-hidden="true"></span><span data-l="Home">Home</span></button>
   <button class="tab" type="button" data-go="events"><span class="sq" aria-hidden="true"></span><span data-l="Events">Events</span></button>
   <button class="tab" type="button" data-go="help"><span class="sq" aria-hidden="true"></span><span data-l="Help out">Help out</span></button>
-  <button class="tab" type="button" data-go="news"><span class="sq" aria-hidden="true"></span><span data-l="News">News</span></button>
+  <button class="tab" type="button" data-go="families"><span class="sq" aria-hidden="true"></span><span data-l="Families">Families</span></button>
   <button class="tab" type="button" data-go="about"><span class="sq" aria-hidden="true"></span><span data-l="About">About</span></button>
 </nav>
 <script>
@@ -302,6 +312,30 @@ var CHEV = '<svg class="chev" width="14" height="22" viewBox="0 0 14 22" aria-hi
 var LANG = pickLang();
 
 var NL = {
+'Families': 'Gezinnen',
+'Everything for IPS families in one place.': 'Alles voor IPS-gezinnen op één plek.',
+'What would you like to do?': 'Wat wil je doen?',
+'Help at an event': 'Help bij een activiteit',
+'{n} event needs helpers': '{n} activiteit zoekt helpers',
+'{n} events need helpers': '{n} activiteiten zoeken helpers',
+'Get told when sign-ups open': 'Hoor het als aanmelden opengaat',
+'Have your say': 'Laat je stem horen',
+'{n} open poll, vote with your family code': '{n} open peiling, stem met je gezinscode',
+'{n} open polls, vote with your family code': '{n} open peilingen, stem met je gezinscode',
+'How the PTA works and Dutch traditions': 'Hoe de PTA werkt en Nederlandse tradities',
+'Get a buddy family, or become one': 'Vraag een buddygezin aan, of word er zelf een',
+'See and add photos with your family code': 'Bekijk en deel foto\'s met je gezinscode',
+'A committee member replies within a week': 'Een bestuurslid antwoordt binnen een week',
+'Never miss an event': 'Mis geen enkele activiteit',
+'Add every PTA event to your calendar in one tap.': 'Zet alle PTA-activiteiten in één keer in je agenda.',
+'Add to my calendar': 'Zet in mijn agenda',
+'Join the volunteer list and the invite link comes by email.': 'Meld je aan voor de vrijwilligerslijst, dan komt de uitnodigingslink per e-mail.',
+'Polls: each family votes once': 'Peilingen: elk gezin stemt één keer',
+'{n} open': '{n} open',
+'See photos from PTA events and add your own with your family photo code.': 'Bekijk foto\'s van PTA-activiteiten en voeg je eigen foto\'s toe met je gezinscode.',
+'See event photos': 'Bekijk de foto\'s',
+'Try a role for one event to see if it suits you.': 'Probeer een rol bij één activiteit en kijk of het bij je past.',
+'Shops and families who gave prizes, food or time': 'Winkels en gezinnen die prijzen, eten of tijd gaven',
 'Polls': 'Peilingen',
 'Polls are closed right now.': 'Peilingen zijn nu gesloten.',
 'Have your say. Each family votes once per poll, with its family photo code. The committee shares the results when a poll closes.': 'Laat je stem horen. Elk gezin stemt één keer per peiling, met de gezinscode. Het bestuur deelt de uitslag als een peiling sluit.',
@@ -713,7 +747,7 @@ function readQuery() {
   var o = {};
   try {
     var q = new URLSearchParams(location.search);
-    if (/^(home|events|event|help|news|about|new|thanks|photos|ask|roles|checkin|poster|polls|buddy)$/.test(q.get('page') || '')) o.page = q.get('page');
+    if (/^(home|events|event|help|news|about|new|thanks|photos|ask|roles|checkin|poster|polls|buddy|families)$/.test(q.get('page') || '')) o.page = q.get('page');
     if (/^[A-Za-z0-9]{4}$/.test(q.get('c') || '')) o.c = q.get('c').toUpperCase();
     if (/^[a-z0-9-]{3,60}$/.test(q.get('id') || '')) o.id = q.get('id');
     if (/^[a-z0-9-]{3,60}$/.test(q.get('event') || '')) o.event = q.get('event');
@@ -767,16 +801,17 @@ function chrome() {
 function render() {
   if (!D) return;
   var fn = { home: vHome, events: vEvents, event: vEvent, help: vHelp, news: vNews, about: vAbout, 'new': vNew, thanks: vThanks, photos: vPhotos,
-    ask: vAsk, roles: vRoles, checkin: vCheckin, poster: vPoster, polls: vPolls, buddy: vBuddy }[R.page] || vHome;
+    ask: vAsk, roles: vRoles, checkin: vCheckin, poster: vPoster, polls: vPolls, buddy: vBuddy, families: vFamilies }[R.page] || vHome;
   view.innerHTML = fn();
   if (R.page === 'photos') afterPhotos();
   if (R.page === 'polls') afterPolls();
-  var cur = R.page === 'event' ? 'events' : R.page;
+  var SEC = { event: 'events', photos: 'events', roles: 'help', thanks: 'help', 'new': 'families', buddy: 'families', polls: 'families', news: 'families', ask: 'about' };
+  var cur = SEC[R.page] || R.page;
   Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
     if (b.closest('.tabs') || b.closest('.topnav')) { if (b.getAttribute('data-go') === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   });
   var titles = { home: 'IPS PTA', events: 'Events', help: 'Help out', news: 'News', about: 'About the PTA', 'new': 'New to IPS', thanks: 'Thank you', photos: 'Event photos',
-    ask: 'Ask the PTA', roles: 'Help run the PTA', checkin: 'Check in', poster: 'QR poster', polls: 'Polls', buddy: 'Buddy families' };
+    ask: 'Ask the PTA', roles: 'Help run the PTA', checkin: 'Check in', poster: 'QR poster', polls: 'Polls', buddy: 'Buddy families', families: 'Families' };
   var ti = R.page === 'event' && byId(R.id) ? c(byId(R.id).name) : t(titles[R.page] || 'IPS PTA');
   document.title = (ti && ti !== 'IPS PTA' ? ti + ': ' : '') + 'IPS PTA';
 }
@@ -863,32 +898,42 @@ function vHome() {
     h += '<div class="empty"><p>' + esc(t('No events are planned yet. New events appear here first.')) + '</p></div>';
   }
   h += '</div><div>';
-  var open = up.filter(function (e) { return e.signupOpen; });
-  h += '<h2>' + esc(t('Helpers needed')) + '</h2>';
-  if (open.length) {
-    h += '<p class="muted">' + esc(t('Tap an event to see the tasks and pick one.')) + '</p><ul class="rows">' + open.map(function (e) { return eventRow(e, 'data-help'); }).join('') + '</ul>';
-  } else {
-    h += '<div class="empty"><p>' + esc(t('No helper sign-ups are open right now. Join the volunteer list and we will email you when they open.')) + '</p>' +
-      (D.links.register ? '<a class="btn inline" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a>' : '') + '</div>';
-  }
-  h += '<h2>' + esc(t('Stay in the loop')) + '</h2><ul class="rows">' +
-    '<li><button class="row plain" type="button" data-go="new"><span><span class="rt">' + esc(t('New to IPS? Start here')) + '</span><span class="rm">' + esc(t('How the PTA works and what the Dutch celebrations are about')) + '</span></span>' + CHEV + '</button></li>' +
-    (D.links.community && D.links.register ? '<li><a class="row plain" href="' + attr(D.links.register) + '"><span><span class="rt">' + esc(t('Join the PTA WhatsApp Community')) + '</span><span class="rm">' + esc(t('Join the volunteer list and the invite link comes in your welcome email')) + '</span></span>' + CHEV + '</a></li>' : '') +
-    (D.polls && D.polls.length ? '<li><button class="row plain" type="button" data-go="polls"><span><span class="rt">' + esc(pl(D.polls.length, 'Have your say: {n} open poll', 'Have your say: {n} open polls')) + '</span><span class="rm">' + esc(t('Each family votes once, with its family photo code')) + '</span></span>' + CHEV + '</button></li>' : '') +
-    (D.feed ? '<li><button class="row plain" type="button" data-go="events" data-to="cal"><span><span class="rt">' + esc(t('Add all events to your calendar')) + '</span><span class="rm">' + esc(t('One tap, and new events appear by themselves')) + '</span></span>' + CHEV + '</button></li>' : '') +
-    '</ul>';
-  h += '</div></div>';
-  h += '<h2>' + esc(t('How helping works')) + '</h2><ol class="steps">' +
-    '<li><p><b>' + esc(t('Pick an event and a task.')) + '</b> ' + esc(t('Every task says what it involves and how long it takes.')) + '</p></li>' +
-    '<li><p><b>' + esc(t('Check your email.')) + '</b> ' + esc(t('You get the details straight away, with a link to cancel if plans change.')) + '</p></li>' +
-    '<li><p><b>' + esc(t('Come along on the day.')) + '</b> ' + esc(t('Someone from the PTA shows you what to do. Not sure what to pick? Choose Help wherever needed.')) + '</p></li></ol>';
-  var s = D.stats;
-  if (s.families > 0) h += '<div class="thanks"><p>' + esc(thanksLine(s)) + '</p></div>';
   if (D.news.length) {
-    h += '<h2>' + esc(t('Latest news')) + '</h2><ul class="rows">' + D.news.slice(0, 3).map(newsItem).join('') + '</ul>' +
+    h += '<h2>' + esc(t('Latest news')) + '</h2><ul class="rows">' + D.news.slice(0, 2).map(newsItem).join('') + '</ul>' +
       '<div class="btns"><button class="btn inline" type="button" data-go="news">' + esc(t('All news')) + '</button></div>';
   }
+  h += '</div></div>';
+  var open = up.filter(function (e) { return e.signupOpen; });
+  var tiles = [['help', 'b', 'Help at an event', open.length ? pl(open.length, '{n} event needs helpers', '{n} events need helpers') : t('Get told when sign-ups open')]];
+  if (D.polls && D.polls.length) tiles.push(['polls', 'r', 'Have your say', pl(D.polls.length, '{n} open poll, vote with your family code', '{n} open polls, vote with your family code')]);
+  tiles.push(['new', 'y', 'New to IPS? Start here', t('How the PTA works and Dutch traditions')]);
+  if (D.buddies) tiles.push(['buddy', 'r', 'Buddy families', t('Get a buddy family, or become one')]);
+  if (D.photos) tiles.push(['photos', 'y', 'Event photos', t('See and add photos with your family code')]);
+  tiles.push(['ask', 'k', 'Ask the PTA', t('A committee member replies within a week')]);
+  h += '<h2>' + esc(t('What would you like to do?')) + '</h2><div class="tiles">' + tiles.map(function (x) {
+    return '<button class="tile ' + x[1] + '" type="button" data-go="' + x[0] + '"><span class="rt">' + esc(t(x[2])) + '</span><span class="rm">' + esc(x[3]) + '</span></button>';
+  }).join('') + '</div>';
+  var duo = '';
+  if (D.feed) duo += '<div class="note"><h3>' + esc(t('Never miss an event')) + '</h3><p>' + esc(t('Add every PTA event to your calendar in one tap.')) + '</p><button class="link" type="button" data-go="events" data-to="cal">' + esc(t('Add to my calendar')) + '</button></div>';
+  if (D.links.community && D.links.register) duo += '<div class="note"><h3>' + esc(t('Join the PTA WhatsApp Community')) + '</h3><p>' + esc(t('Join the volunteer list and the invite link comes by email.')) + '</p><a class="link" href="' + attr(D.links.register) + '">' + esc(t('Join the volunteer list')) + '</a></div>';
+  if (duo) h += '<div class="duo">' + duo + '</div>';
+  var s = D.stats;
+  if (s.families > 0) h += '<div class="thanks"><p>' + esc(thanksLine(s)) + '</p></div>';
   return h;
+}
+
+function famRow(go, title, sub, tag) {
+  return '<li><button class="row plain" type="button" data-go="' + go + '"><span><span class="rt">' + esc(title) + (tag ? ' <span class="tag">' + esc(tag) + '</span>' : '') + '</span><span class="rm">' + esc(sub) + '</span></span>' + CHEV + '</button></li>';
+}
+
+function vFamilies() {
+  var h = '<div class="narrow"><h1>' + esc(t('Families')) + '</h1><p class="lead">' + esc(t('Everything for IPS families in one place.')) + '</p><ul class="rows">';
+  h += famRow('new', t('New to IPS? Start here'), t('How the PTA works and Dutch traditions'));
+  if (D.buddies) h += famRow('buddy', t('Buddy families'), t('Get a buddy family, or become one'));
+  if (D.polls) h += famRow('polls', t('Have your say'), t('Polls: each family votes once'), D.polls.length ? pl(D.polls.length, '{n} open', '{n} open') : '');
+  h += famRow('news', t('News'), t('Updates from the PTA committee.'));
+  if (D.links.community && D.links.register) h += '<li><a class="row plain" href="' + attr(D.links.register) + '"><span><span class="rt">' + esc(t('Join the PTA WhatsApp Community')) + '</span><span class="rm">' + esc(t('Join the volunteer list and the invite link comes by email.')) + '</span></span>' + CHEV + '</a></li>';
+  return h + '</ul></div>';
 }
 
 function newsItem(n) {
@@ -921,6 +966,7 @@ function vEvents() {
   });
   if (list) h += list + '</ul>';
   h += subscribe();
+  if (D.photos) h += '<h2>' + esc(t('Event photos')) + '</h2><p>' + esc(t('See photos from PTA events and add your own with your family photo code.')) + '</p><div class="btns"><button class="btn inline" type="button" data-go="photos">' + esc(t('See event photos')) + '</button></div>';
   var past = D.events.filter(function (e) { return e.past && matches(e); }).reverse();
   if (past.length) h += '<h2>' + esc(t('Earlier this year')) + '</h2><ul class="rows">' + past.map(function (e) { return eventRow(e); }).join('') + '</ul>';
   return h;
@@ -1099,14 +1145,18 @@ function helpMore() {
     ['Can my children come with me?', t('That depends on the task. Ask the event lead in the event WhatsApp group.')],
     ['What happens to my details?', t('Only the PTA uses them, to organise events and count volunteer hours. Other parents never see them. Email {v} to change or delete them.', { v: m })]
   ];
-  var h = '<h2>' + esc(t('Questions')) + '</h2><div class="faq">' + faq.map(function (q) { return '<details><summary>' + esc(t(q[0])) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') + '</div>';
+  var h = '<h2>' + esc(t('How helping works')) + '</h2><ol class="steps">' +
+    '<li><p><b>' + esc(t('Pick an event and a task.')) + '</b> ' + esc(t('Every task says what it involves and how long it takes.')) + '</p></li>' +
+    '<li><p><b>' + esc(t('Check your email.')) + '</b> ' + esc(t('You get the details straight away, with a link to cancel if plans change.')) + '</p></li>' +
+    '<li><p><b>' + esc(t('Come along on the day.')) + '</b> ' + esc(t('Someone from the PTA shows you what to do. Not sure what to pick? Choose Help wherever needed.')) + '</p></li></ol>';
+  h += '<h2>' + esc(t('Questions')) + '</h2><div class="faq">' + faq.map(function (q) { return '<details><summary>' + esc(t(q[0])) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') + '</div>';
   var more = [];
   if (D.links.register) more.push([D.links.register, 'Join the volunteer list', 'Once a year. Your hours then count for your family.']);
   if (D.links.idea) more.push([D.links.idea, 'Suggest an event', 'A tradition from your culture, or a new idea.']);
   if (D.links.claim) more.push([D.links.claim, 'Claim back money you spent', 'For things you bought for a PTA event.']);
-  if (more.length) h += '<h2>' + esc(t('Other ways to help')) + '</h2><ul class="rows">' + more.map(function (x) {
+  h += '<h2>' + esc(t('Other ways to help')) + '</h2><ul class="rows">' + famRow('roles', t('Help run the PTA'), t('Try a role for one event to see if it suits you.')) + more.map(function (x) {
     return '<li><a class="row plain" href="' + attr(x[0]) + '"><span><span class="rt">' + esc(t(x[1])) + '</span><span class="rm">' + esc(t(x[2])) + '</span></span>' + CHEV + '</a></li>';
-  }).join('') + '</ul>';
+  }).join('') + (D.sponsors.length ? famRow('thanks', t('Our sponsors'), t('Shops and families who gave prizes, food or time')) : '') + '</ul>';
   return h;
 }
 
@@ -1205,7 +1255,7 @@ function foot() {
   return '<div class="foot-in"><span class="word">IPS PTA</span><p>' + esc(t('The parents and teachers of International Primary School Hilversum.')) + '</p>' +
     (D.contact ? '<p>' + t('Questions? Email {v}', { v: mail(D.contact) }) + '</p>' : '') +
     '<div class="foot-links"><button type="button" data-go="events">' + esc(t('Events')) + '</button><button type="button" data-go="help">' + esc(t('Help out')) + '</button><button type="button" data-go="news">' + esc(t('News')) + '</button>' +
-    '<button type="button" data-go="new">' + esc(t('New to IPS')) + '</button><button type="button" data-go="about">' + esc(t('About the PTA')) + '</button>' +
+    '<button type="button" data-go="families">' + esc(t('Families')) + '</button><button type="button" data-go="new">' + esc(t('New to IPS')) + '</button><button type="button" data-go="about">' + esc(t('About the PTA')) + '</button>' +
     (D.photos ? '<button type="button" data-go="photos">' + esc(t('Event photos')) + '</button>' : '') +
     (D.polls && D.polls.length ? '<button type="button" data-go="polls">' + esc(t('Polls')) + '</button>' : '') +
     (D.buddies ? '<button type="button" data-go="buddy">' + esc(t('Buddy families')) + '</button>' : '') +
