@@ -8,6 +8,8 @@
 <meta name="description" content="Events, news and ways to help from the Parent Teacher Association of IPS Hilversum.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='3' y='3' width='15' height='15' fill='%23f5c518'/%3E%3Crect x='21' y='3' width='8' height='15' fill='%23d52b1e'/%3E%3Crect x='3' y='21' width='26' height='8' fill='%231d4fa0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
@@ -767,9 +769,29 @@ function histPush(state, q) {
   } catch (e) {}
 }
 
+/* Speed: show the last saved copy of the site data at once, then quietly fetch fresh data and update the page. */
+var TYPED = false;
+function cacheKey(l) { return 'ptaSite2_' + l; }
+function cacheGet(l) {
+  if (!API) return null;
+  try { var o = JSON.parse(localStorage.getItem(cacheKey(l)) || 'null'); if (o && o.d && Date.now() - o.at < 14 * 864e5) return o; } catch (e) {}
+  return null;
+}
+function cachePut(l, d) { if (!API) return; try { localStorage.setItem(cacheKey(l), JSON.stringify({ at: Date.now(), d: d })); } catch (e) {} }
+
 function load(then) {
-  server('siteData', LANG, function (d) { D = d; if (then) then(); },
+  var l = LANG, hit = cacheGet(l), done = false;
+  if (hit) { D = hit.d; done = true; if (then) then(); }
+  server('siteData', l, function (d) {
+    cachePut(l, d);
+    if (l !== LANG) return;
+    if (!done) { D = d; done = true; if (then) then(); return; }
+    if (JSON.stringify(d) === JSON.stringify(hit.d)) return;
+    D = d;
+    if (!TYPED) { var y = window.scrollY; chrome(); render(); window.scrollTo(0, y); }
+  },
     function () {
+      if (done) return;
       view.innerHTML = '<div class="empty"><p><b>' + esc(t('The page could not load right now.')) + '</b></p><p>' + esc(t('Check your internet connection and try again.')) +
         '</p><button class="btn inline" type="button" data-act="reload">' + esc(t('Try again')) + '</button></div>';
     });
@@ -2041,6 +2063,7 @@ document.addEventListener('click', function (ev) {
 }, true);
 
 document.addEventListener('input', function (ev) {
+  TYPED = true;
   var map = { nm: 'enm', em: 'eem', ph: 'eph' };
   var k = map[ev.target.id]; if (k) { var el = document.getElementById(k); if (el) el.textContent = ''; }
 });
